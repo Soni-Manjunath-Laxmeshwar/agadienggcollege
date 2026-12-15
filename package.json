@@ -1,7 +1,7 @@
 {
   "name": "agadienggcollege",
   "version": "2.0.0",
-  "description": "Upgraded modern portal for SKSVMACET Laxmeshwar inspired by KLE Tech & IIT Dharwad",
+  "description": "Official modern web portal for Smt. Kamala and Sri Venkappa M. Agadi College of Engineering & Technology (SKSVMACET), Laxmeshwar",
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",

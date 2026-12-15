@@ -1,10 +1,27 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Calendar, Bell, PlusCircle, Trash2, CheckCircle2,
-  AlertCircle, ShieldAlert, Sparkles, RefreshCw, Users, FileText
+  Calendar, Bell, PlusCircle, CheckCircle2,
+  AlertCircle, ShieldAlert, RefreshCw, Users, Lock, LogOut
 } from 'lucide-react';
 
+const AUTH_STORAGE_KEY = 'sksvmacet_admin_auth';
+
+function encodeBasicAuth(username, password) {
+  const bytes = new TextEncoder().encode(`${username}:${password}`);
+  let binary = '';
+  bytes.forEach((b) => {
+    binary += String.fromCharCode(b);
+  });
+  return btoa(binary);
+}
+
 export default function AdminPage() {
+  const [authToken, setAuthToken] = useState(() => sessionStorage.getItem(AUTH_STORAGE_KEY) || '');
+  const [loginForm, setLoginForm] = useState({ username: '', password: '' });
+  const [loginLoading, setLoginLoading] = useState(false);
+  const [loginError, setLoginError] = useState('');
+  const [dbStatus, setDbStatus] = useState('Database Connected');
+
   const [activeTab, setActiveTab] = useState('events');
   const [inquiries, setInquiries] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -31,30 +48,87 @@ export default function AdminPage() {
     details: ''
   });
 
-  useEffect(() => {
-    fetchInquiries();
+  const handleLogout = useCallback((errorMsg = '') => {
+    sessionStorage.removeItem(AUTH_STORAGE_KEY);
+    setAuthToken('');
+    setInquiries([]);
+    setMessage(null);
+    if (errorMsg) setLoginError(errorMsg);
   }, []);
 
-  const fetchInquiries = () => {
+  const fetchInquiries = useCallback(() => {
+    if (!authToken) return;
     setLoading(true);
-    fetch('/api/inquiries')
-      .then(res => res.json())
-      .then(d => {
+    fetch('/api/inquiries', {
+      headers: { Authorization: `Basic ${authToken}` }
+    })
+      .then(async (res) => {
+        const d = await res.json();
+        if (res.status === 401 || res.status === 403 || res.status === 503) {
+          handleLogout(d.error || 'Session expired. Please sign in again.');
+          return;
+        }
         if (d.success) setInquiries(d.data);
       })
       .catch(() => {})
       .finally(() => setLoading(false));
+  }, [authToken, handleLogout]);
+
+  useEffect(() => {
+    fetch('/api/health')
+      .then((res) => res.json())
+      .then((d) => {
+        if (d.database) setDbStatus(d.database);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (authToken) {
+      fetchInquiries();
+    }
+  }, [authToken, fetchInquiries]);
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoginError('');
+    setLoginLoading(true);
+    try {
+      const token = encodeBasicAuth(loginForm.username.trim(), loginForm.password);
+      const res = await fetch('/api/admin/login', {
+        headers: { Authorization: `Basic ${token}` }
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        sessionStorage.setItem(AUTH_STORAGE_KEY, token);
+        setAuthToken(token);
+        setLoginForm({ username: '', password: '' });
+      } else {
+        setLoginError(data.error || 'Invalid username or password.');
+      }
+    } catch (err) {
+      setLoginError(err.message || 'Unable to verify credentials.');
+    } finally {
+      setLoginLoading(false);
+    }
   };
 
   const handleCreateEvent = (e) => {
     e.preventDefault();
     fetch('/api/events', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${authToken}`
+      },
       body: JSON.stringify(eventForm)
     })
-      .then(res => res.json())
-      .then(d => {
+      .then(async (res) => {
+        const d = await res.json();
+        if (res.status === 401 || res.status === 403) {
+          handleLogout(d.error || 'Session expired. Please sign in again.');
+          return;
+        }
         if (d.success) {
           setMessage({ type: 'success', text: `Event "${eventForm.title}" added to database and live banner!` });
           setEventForm({
@@ -78,11 +152,18 @@ export default function AdminPage() {
     e.preventDefault();
     fetch('/api/announcements', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${authToken}`
+      },
       body: JSON.stringify(annForm)
     })
-      .then(res => res.json())
-      .then(d => {
+      .then(async (res) => {
+        const d = await res.json();
+        if (res.status === 401 || res.status === 403) {
+          handleLogout(d.error || 'Session expired. Please sign in again.');
+          return;
+        }
         if (d.success) {
           setMessage({ type: 'success', text: `Circular "${annForm.title}" published to live database!` });
           setAnnForm({
@@ -100,6 +181,67 @@ export default function AdminPage() {
       .catch(err => setMessage({ type: 'error', text: err.message }));
   };
 
+  if (!authToken) {
+    return (
+      <div className="bg-[#faf8f5] min-h-screen flex items-center justify-center px-4 py-16">
+        <div className="w-full max-w-md bg-white rounded-2xl border border-stone-200 shadow-lg overflow-hidden">
+          <div className="bg-gradient-to-r from-[#1c0f08] via-[#2b1408] to-[#140c08] text-white p-6 border-b-4 border-yellow-500">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-300 text-xs font-bold uppercase tracking-wider mb-2 border border-yellow-500/30">
+              <Lock className="w-3.5 h-3.5" />
+              <span>Restricted Access</span>
+            </div>
+            <h1 className="text-2xl font-black font-serif">Admin Portal Login</h1>
+            <p className="text-xs text-stone-300 mt-1">Sign in with your administrator credentials to manage events, circulars, and inquiries.</p>
+          </div>
+
+          <form onSubmit={handleLogin} className="p-6 space-y-4">
+            {loginError && (
+              <div className="p-3 rounded-xl text-xs font-semibold bg-red-50 text-red-800 border border-red-200 flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                <span>{loginError}</span>
+              </div>
+            )}
+
+            <div>
+              <label className="block text-xs font-bold text-stone-700 mb-1">Admin Username</label>
+              <input
+                type="text"
+                required
+                autoComplete="username"
+                placeholder="Enter admin username"
+                value={loginForm.username}
+                onChange={(e) => setLoginForm({ ...loginForm, username: e.target.value })}
+                className="w-full px-3.5 py-2.5 bg-[#faf8f5] border border-stone-300 rounded-lg text-xs focus:ring-2 focus:ring-yellow-500 focus:outline-none focus:border-yellow-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-stone-700 mb-1">Password</label>
+              <input
+                type="password"
+                required
+                autoComplete="current-password"
+                placeholder="Enter admin password"
+                value={loginForm.password}
+                onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
+                className="w-full px-3.5 py-2.5 bg-[#faf8f5] border border-stone-300 rounded-lg text-xs focus:ring-2 focus:ring-yellow-500 focus:outline-none focus:border-yellow-500"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loginLoading}
+              className="w-full px-6 py-2.5 bg-[#2b1408] hover:bg-[#3d1f0f] disabled:opacity-60 text-yellow-300 rounded-lg text-xs font-bold flex items-center justify-center gap-2 border border-yellow-500/40 shadow transition-colors"
+            >
+              <Lock className="w-3.5 h-3.5 text-yellow-400" />
+              <span>{loginLoading ? 'Verifying...' : 'Sign In to Admin Hub'}</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-[#faf8f5] min-h-screen pb-16">
       
@@ -116,9 +258,18 @@ export default function AdminPage() {
             </h1>
           </div>
 
-          <span className="text-xs font-mono bg-[#140c08] text-yellow-400 px-3 py-1.5 rounded-lg border border-yellow-500/30">
-            SQLite Database Connected
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-mono bg-[#140c08] text-yellow-400 px-3 py-1.5 rounded-lg border border-yellow-500/30">
+              {dbStatus}
+            </span>
+            <button
+              onClick={() => handleLogout('')}
+              className="text-xs font-bold bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg border border-white/20 flex items-center gap-1.5 transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sign Out</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -168,7 +319,7 @@ export default function AdminPage() {
         {/* TAB 1: ADD EVENT BANNER */}
         {activeTab === 'events' && (
           <div className="bg-white rounded-2xl border border-stone-200 p-8 shadow-sm max-w-3xl">
-            <h2 className="text-xl font-bold text-stone-900 mb-2">Publish Event to Live Banner (IIT Dharwad Style)</h2>
+            <h2 className="text-xl font-bold text-stone-900 mb-2">Publish Event to Live Banner</h2>
             <p className="text-xs text-stone-500 mb-6">Events added here will immediately appear in the homepage banner carousel.</p>
 
             <form onSubmit={handleCreateEvent} className="space-y-4">

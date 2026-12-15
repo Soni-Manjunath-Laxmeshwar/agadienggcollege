@@ -34,7 +34,7 @@ export default function EventsPage() {
   return (
     <div className="bg-[#faf8f5] min-h-screen pb-16">
       
-      {/* Page Header (IIT Dharwad style) */}
+      {/* Page Header */}
       <section className="bg-gradient-to-r from-[#1c0f08] via-[#2b1408] to-[#140c08] text-white py-14 px-4 sm:px-6 lg:px-8 border-b-4 border-yellow-500">
         <div className="max-w-7xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-300 text-xs font-bold uppercase tracking-wider mb-3 border border-yellow-500/30">

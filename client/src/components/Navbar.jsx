@@ -176,7 +176,7 @@ export default function Navbar() {
         <div className="h-11 sm:h-12 w-full" aria-hidden="true" />
       )}
 
-      {/* 2. KLE Tech Inspired Navigation Bar (Permanently pinned at top while scrolling) */}
+      {/* 2. Main Navigation Bar (Permanently pinned at top while scrolling) */}
       <nav 
         className={`w-full bg-[#121824] border-t-2 border-yellow-500 transition-all duration-150 ${
           isScrolled 
@@ -187,10 +187,10 @@ export default function Navbar() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-11 sm:h-12">
             
-            {/* Left: KLE Tech Style Menu Links with Hover Indicators */}
+            {/* Left: Menu Links with Hover Indicators */}
             <div className="flex items-center h-full">
               
-              {/* KLE Tech Sticky Logo Indicator (Visible when scrolled to top) */}
+              {/* Sticky Logo Indicator (Visible when scrolled to top) */}
               {isScrolled && (
                 <Link 
                   to="/" 
@@ -280,7 +280,7 @@ export default function Navbar() {
                   )}
                 </li>
 
-                {/* Departments (KLE Tech Mega Dropdown) */}
+                {/* Departments Dropdown */}
                 <li
                   className="relative h-full flex items-center"
                   onMouseEnter={() => setActiveDropdown('departments')}
@@ -448,7 +448,7 @@ export default function Navbar() {
               </ul>
             </div>
 
-            {/* Right: KLE Tech Style Action CTA Button */}
+            {/* Right: Action CTA Button */}
             <div className="hidden lg:flex items-center gap-3">
               <a
                 href="/#admissions"

@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const crypto = require('crypto');
 const path = require('path');
 const { db, initDb, query, queryOne, execute, isPg } = require('./db');
 
@@ -9,7 +10,50 @@ const PORT = process.env.PORT || 5000;
 // Initialize and seed database if local SQLite
 initDb();
 
-// Middlewares
+function safeEqual(a, b) {
+  const bufA = Buffer.from(String(a));
+  const bufB = Buffer.from(String(b));
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+// Basic Auth Middleware for Admin routes
+function authMiddleware(req, res, next) {
+  const adminUser = process.env.ADMIN_USER || (process.env.NODE_ENV === 'production' ? '' : 'admin');
+  const adminPass = process.env.ADMIN_PASS || (process.env.NODE_ENV === 'production' ? '' : 'changeme');
+
+  if (!adminUser || !adminPass) {
+    return res.status(503).json({
+      success: false,
+      error: 'Admin credentials are not configured on the server. Set ADMIN_USER and ADMIN_PASS environment variables.'
+    });
+  }
+
+  const authHeader = req.headers['authorization'];
+  if (!authHeader || !authHeader.startsWith('Basic ')) {
+    return res.status(401).json({ success: false, error: 'Authentication required' });
+  }
+
+  const token = authHeader.slice(6).trim();
+  if (!token) {
+    return res.status(401).json({ success: false, error: 'Invalid Authorization header format' });
+  }
+
+  const decoded = Buffer.from(token, 'base64').toString('utf8');
+  const sepIndex = decoded.indexOf(':');
+  if (sepIndex === -1) {
+    return res.status(401).json({ success: false, error: 'Invalid Authorization header format' });
+  }
+
+  const user = decoded.slice(0, sepIndex);
+  const pass = decoded.slice(sepIndex + 1);
+
+  if (safeEqual(user, adminUser) && safeEqual(pass, adminPass)) {
+    return next();
+  }
+  return res.status(403).json({ success: false, error: 'Invalid admin username or password' });
+}
+
 app.use(cors());
 app.use(express.json());
 
@@ -31,6 +75,11 @@ app.get('/api/health', (req, res) => {
     cetCode: 'E167',
     comedkCode: 'E099'
   });
+});
+
+// Admin login verification endpoint
+app.get('/api/admin/login', authMiddleware, (req, res) => {
+  res.json({ success: true, message: 'Authenticated' });
 });
 
 // 1. Overview & Campus Stats
@@ -95,7 +144,7 @@ app.get('/api/events', async (req, res) => {
   }
 });
 
-app.post('/api/events', async (req, res) => {
+app.post('/api/events', authMiddleware, async (req, res) => {
   try {
     const { title, subtitle, category, event_date, event_time, venue, description, banner_image, is_featured, is_banner, registration_link, organizer } = req.body;
     
@@ -151,7 +200,7 @@ app.get('/api/announcements', async (req, res) => {
   }
 });
 
-app.post('/api/announcements', async (req, res) => {
+app.post('/api/announcements', authMiddleware, async (req, res) => {
   try {
     const { title, date, category, is_new, is_urgent, document_url, details } = req.body;
     if (!title || !category) {
@@ -356,7 +405,7 @@ app.post('/api/inquiries', async (req, res) => {
   }
 });
 
-app.get('/api/inquiries', async (req, res) => {
+app.get('/api/inquiries', authMiddleware, async (req, res) => {
   try {
     const inquiries = await query('SELECT * FROM inquiries ORDER BY id DESC');
     res.json({ success: true, count: inquiries.length, data: inquiries });

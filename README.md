@@ -2,7 +2,7 @@
 
 Official, modern web portal for **S.V.M.V.V. Society's Smt. Kamala and Sri Venkappa M. Agadi College of Engineering & Technology (SKSVMACET), Lakshmeshwar - 582116, Gadag District, Karnataka**.
 
-Re-engineered to combine the modern collegiate styling of **KLE Technological University (`kletech.ac.in`)** with the dynamic event dispatch and notice ticker system of **IIT Dharwad (`iitdh.ac.in`)**, backed by real, authenticated data from **`agadiengcollege.com`**.
+Built with modern responsive web architecture, live dynamic circular repository, verified 100+ faculty directory, and authenticated institutional records from **`agadiengcollege.com`**.
 
 ---
 

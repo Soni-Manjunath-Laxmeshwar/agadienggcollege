@@ -1656,7 +1656,7 @@ function seedDataIfEmpty() {
 
   eventsData.forEach(ev => insertEvent.run(ev));
 
-  // 5. Announcements / Notices (IIT Dharwad style for 2KA students)
+  // 5. Announcements / Notices (Official circulars for 2KA students)
   const insertAnnouncement = db.prepare(`
     INSERT INTO announcements (title, date, category, is_new, is_urgent, document_url, details)
     VALUES (@title, @date, @category, @is_new, @is_urgent, @document_url, @details)
