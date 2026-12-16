@@ -125,9 +125,9 @@ async function seedExtensionDefaults() {
       );
     }
   } else {
-    await execute("UPDATE hero_slides SET bg_image = '/images/hero-campus.jpg' WHERE sort_order = 1 AND (bg_image LIKE '%images.unsplash.com%' OR bg_image LIKE '%Drone-view.jpg%')");
-    await execute("UPDATE hero_slides SET bg_image = '/images/hero-aerial.jpg' WHERE sort_order = 2 AND (bg_image LIKE '%images.unsplash.com%' OR bg_image LIKE '%Corporate-Day-Celebration-2026.jpg%')");
-    await execute("UPDATE hero_slides SET bg_image = '/images/hero-lab.jpg' WHERE sort_order = 3 AND (bg_image LIKE '%images.unsplash.com%' OR bg_image LIKE '%123-students-placed.jpeg%')");
+    await execute("UPDATE hero_slides SET bg_image = '/images/hero-campus.jpg' WHERE bg_image LIKE '%Drone-view.jpg%' OR (sort_order = 1 AND bg_image LIKE '%images.unsplash.com%')");
+    await execute("UPDATE hero_slides SET bg_image = '/images/hero-aerial.jpg' WHERE bg_image LIKE '%Corporate-Day-Celebration-2026.jpg%' OR (sort_order = 2 AND bg_image LIKE '%images.unsplash.com%')");
+    await execute("UPDATE hero_slides SET bg_image = '/images/hero-lab.jpg' WHERE bg_image LIKE '%123-students-placed.jpeg%' OR (sort_order = 3 AND bg_image LIKE '%images.unsplash.com%')");
     const fourthSlide = await queryOne('SELECT id FROM hero_slides WHERE sort_order = 4 OR bg_image = ?', ['/images/hero-library.png']);
     if (!fourthSlide && Number(slideRow?.count || 0) === 3) {
       const s4 = defaultHeroSlides[3];
