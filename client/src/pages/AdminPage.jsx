@@ -20,7 +20,6 @@ export default function AdminPage() {
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState('');
-  const [dbStatus, setDbStatus] = useState('Database Connected');
 
   const [activeTab, setActiveTab] = useState('events');
   const [inquiries, setInquiries] = useState([]);
@@ -75,15 +74,6 @@ export default function AdminPage() {
   }, [authToken, handleLogout]);
 
   useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then((d) => {
-        if (d.database) setDbStatus(d.database);
-      })
-      .catch(() => {});
-  }, []);
-
-  useEffect(() => {
     if (authToken) {
       fetchInquiries();
     }
@@ -130,7 +120,7 @@ export default function AdminPage() {
           return;
         }
         if (d.success) {
-          setMessage({ type: 'success', text: `Event "${eventForm.title}" added to database and live banner!` });
+          setMessage({ type: 'success', text: `Event "${eventForm.title}" published to live banner!` });
           setEventForm({
             title: '',
             subtitle: '',
@@ -165,7 +155,7 @@ export default function AdminPage() {
           return;
         }
         if (d.success) {
-          setMessage({ type: 'success', text: `Circular "${annForm.title}" published to live database!` });
+          setMessage({ type: 'success', text: `Circular "${annForm.title}" published successfully!` });
           setAnnForm({
             title: '',
             category: 'Admissions',
@@ -254,13 +244,13 @@ export default function AdminPage() {
               <span>Administrative Control Hub</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black font-serif text-white">
-              Database & Content Administration
+              Portal & Content Administration
             </h1>
           </div>
 
           <div className="flex items-center gap-3">
             <span className="text-xs font-mono bg-[#140c08] text-yellow-400 px-3 py-1.5 rounded-lg border border-yellow-500/30">
-              {dbStatus}
+              Admin Session Active
             </span>
             <button
               onClick={() => handleLogout('')}
@@ -410,7 +400,7 @@ export default function AdminPage() {
                 className="px-6 py-2.5 bg-[#2b1408] hover:bg-[#3d1f0f] text-yellow-300 rounded-lg text-xs font-bold flex items-center gap-2 border border-yellow-500/40 shadow transition-colors"
               >
                 <PlusCircle className="w-3.5 h-3.5 text-yellow-400" />
-                <span>Save Event & Deploy to Live Banner</span>
+                <span>Save Event to Live Banner</span>
               </button>
             </form>
           </div>

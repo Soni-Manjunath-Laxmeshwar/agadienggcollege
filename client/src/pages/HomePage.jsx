@@ -169,6 +169,14 @@ export default function HomePage() {
               >
                 Admissions 2026-27 (CET: E167)
               </a>
+
+              <Link
+                to="/admin"
+                className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-yellow-300 font-bold text-sm backdrop-blur-md border border-yellow-400/30 flex items-center gap-2 transition-colors"
+              >
+                <Shield className="w-4 h-4 text-yellow-400" />
+                <span>Admin</span>
+              </Link>
             </div>
           </div>
 
