@@ -114,8 +114,8 @@ export default function HomePage() {
   return (
     <div className="bg-[#faf8f5] min-h-screen text-stone-900">
       
-      {/* 1. Hero Carousel (Theme: Deep Black & Brown with Vibrant Yellow Accents) */}
-      <section className="relative bg-[#140c08] text-white min-h-[560px] lg:min-h-[620px] flex items-center justify-center overflow-hidden border-b-4 border-yellow-500">
+      {/* 1. Hero Carousel (Light Transparent Scrim over Official Campus Photos) */}
+      <section className="relative bg-stone-200 text-white min-h-[560px] lg:min-h-[620px] flex items-center justify-center overflow-hidden border-b-4 border-yellow-500">
         {heroSlides.map((slide, index) => (
           <div
             key={slide.id || index}
@@ -127,11 +127,11 @@ export default function HomePage() {
             <img
               src={slide.bg_image || slide.bgImage}
               alt={slide.title}
-              className="w-full h-full object-cover object-center filter brightness-40"
+              className="w-full h-full object-cover object-center brightness-90"
             />
-            {/* Multi-layered Warm Gradients */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#140c08] via-[#1c0f0a]/85 to-transparent"></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#140c08] via-transparent to-transparent"></div>
+            {/* Light Transparent Overlays for Text Readability */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
           </div>
         ))}
 
@@ -140,18 +140,18 @@ export default function HomePage() {
           <div className="max-w-3xl space-y-6">
             
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-400/20 text-yellow-300 text-xs font-black uppercase tracking-wider border border-yellow-400/50 backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/35 text-yellow-300 text-xs font-black uppercase tracking-wider border border-yellow-400/60 backdrop-blur-md shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-yellow-400" />
               <span>{currentSlide.tag}</span>
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-serif text-white tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-serif text-white tracking-tight leading-tight drop-shadow-md">
               {currentSlide.title}
             </h1>
 
             {/* Subtitle */}
-            <p className="text-sm sm:text-lg text-stone-300 leading-relaxed font-normal max-w-2xl">
+            <p className="text-sm sm:text-lg text-white/95 leading-relaxed font-medium max-w-2xl drop-shadow">
               {currentSlide.subtitle}
             </p>
 

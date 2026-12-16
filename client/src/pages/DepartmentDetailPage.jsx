@@ -85,7 +85,7 @@ export default function DepartmentDetailPage() {
       <section className="relative bg-[#140c08] text-white py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-yellow-500 overflow-hidden">
         {/* Background Image with Overlay */}
         <img
-          src={dept.banner_image || 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1600&auto=format&fit=crop&q=80'}
+          src={dept.banner_image || 'https://agadiengcollege.com/wp-content/uploads/2023/10/Drone-view.jpg'}
           alt={dept.name}
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
         />
