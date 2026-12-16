@@ -4,7 +4,7 @@ import {
   GraduationCap, Award, Building2, BookOpen, Users, Briefcase,
   ChevronRight, Calendar, ArrowRight, ShieldCheck, CheckCircle2,
   Sparkles, ExternalLink, Phone, Mail, MapPin, Send, AlertCircle,
-  Heart, Shield
+  Heart, Shield, Play
 } from 'lucide-react';
 
 import EventBannerNoticeHub from '../components/EventBannerNoticeHub';
@@ -986,6 +986,92 @@ export default function HomePage() {
 
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 10. Our Location (Google Maps + Watch us on YouTube, no duplicate enquiry form) */}
+      <section className="py-16 bg-white border-t border-[#e7ded5]" id="location">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-8">
+            <h2 className="text-2xl sm:text-3xl font-black font-serif text-stone-900">
+              Our Location
+            </h2>
+            <div className="w-12 h-1 bg-yellow-400 rounded-full mt-2"></div>
+          </div>
+
+          {(() => {
+            const rawMapUrl = settings?.google_maps_embed_url || '';
+            const googleMapsUrl = rawMapUrl && !rawMapUrl.includes('/embed')
+              ? rawMapUrl.replace(/[?&]output=embed/i, '')
+              : 'https://www.google.com/maps/search/?api=1&query=SKSVMACET+Lakshmeshwar+Gadag+Karnataka+582116';
+            const youtubeUrl = settings?.youtube_url || 'https://www.youtube.com/results?search_query=SKSVMACET+Lakshmeshwar';
+            const addressText = settings?.contact_address || 'SH 6, Savanur Road, Gulaganjikoppa, Lakshmeshwar, Gadag District, Karnataka 582116';
+
+            return (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                {/* Left: Map Card directing to Google Maps */}
+                <div className="lg:col-span-7 rounded-3xl border border-[#e7ded5] bg-gradient-to-br from-slate-100 via-[#fdf7e7] to-stone-100 p-10 sm:p-14 flex flex-col items-center justify-center text-center shadow-sm min-h-[300px]">
+                  <div className="w-24 h-24 rounded-full bg-amber-100/70 border border-amber-200 flex items-center justify-center mb-5">
+                    <div className="w-14 h-14 rounded-full bg-red-50 border border-red-200 flex items-center justify-center">
+                      <MapPin className="w-7 h-7 text-red-600" />
+                    </div>
+                  </div>
+
+                  <h3 className="text-xl font-black text-stone-900 font-serif">
+                    SKSVMACET
+                  </h3>
+                  <p className="text-xs sm:text-sm text-stone-600 mt-1 mb-5">
+                    Lakshmeshwar, Gadag, Karnataka
+                  </p>
+
+                  <a
+                    href={googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-yellow-400 hover:bg-yellow-300 text-stone-950 font-black text-xs sm:text-sm shadow-md transition-transform hover:-translate-y-0.5"
+                  >
+                    <span>Open in Google Maps</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </div>
+
+                {/* Right: Address + Watch us on YouTube */}
+                <div className="lg:col-span-5 space-y-5">
+                  <div className="flex items-start gap-2.5 text-sm text-stone-700 leading-relaxed">
+                    <MapPin className="w-4 h-4 text-[#4a2511] flex-shrink-0 mt-1" />
+                    <span>{addressText}</span>
+                  </div>
+
+                  <div>
+                    <a
+                      href={youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-yellow-500/70 hover:bg-yellow-50 text-xs font-bold text-stone-900 transition-colors"
+                    >
+                      <span>YouTube channel</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-[#4a2511]" />
+                    </a>
+                  </div>
+
+                  <a
+                    href={youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-[#faf8f5] hover:bg-white border border-[#e7ded5] hover:border-yellow-500 shadow-sm transition-all group"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                      <Play className="w-5 h-5 fill-white" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-black text-stone-900">Watch us on YouTube</div>
+                      <div className="text-xs text-stone-500">SKSVMACET Lakshmeshwar</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 
