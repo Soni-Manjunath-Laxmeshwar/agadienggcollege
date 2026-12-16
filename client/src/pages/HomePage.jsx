@@ -13,6 +13,11 @@ import RecruiterGrid from '../components/RecruiterGrid';
 export default function HomePage() {
   const [stats, setStats] = useState(null);
   const [departments, setDepartments] = useState([]);
+  const [slidesData, setSlidesData] = useState([]);
+  const [facilities, setFacilities] = useState([]);
+  const [gallery, setGallery] = useState([]);
+  const [testimonials, setTestimonials] = useState([]);
+  const [settings, setSettings] = useState(null);
   const [heroSlide, setHeroSlide] = useState(0);
 
   // Inquiry form state
@@ -28,30 +33,52 @@ export default function HomePage() {
   const [inquiryError, setInquiryError] = useState(null);
 
   useEffect(() => {
-    // Fetch stats
-    fetch('/api/stats')
-      .then(res => res.json())
-      .then(d => {
-        if (d.success) setStats(d.data);
-      })
-      .catch(() => {});
-
-    // Fetch departments
-    fetch('/api/departments')
-      .then(res => res.json())
-      .then(d => {
-        if (d.success) setDepartments(d.data);
-      })
-      .catch(() => {});
+    fetch('/api/stats').then(res => res.json()).then(d => { if (d.success) setStats(d.data); }).catch(() => {});
+    fetch('/api/departments').then(res => res.json()).then(d => { if (d.success) setDepartments(d.data); }).catch(() => {});
+    fetch('/api/hero-slides').then(res => res.json()).then(d => { if (d.success && d.data?.length) setSlidesData(d.data); }).catch(() => {});
+    fetch('/api/facilities').then(res => res.json()).then(d => { if (d.success) setFacilities(d.data || []); }).catch(() => {});
+    fetch('/api/gallery').then(res => res.json()).then(d => { if (d.success) setGallery(d.data || []); }).catch(() => {});
+    fetch('/api/testimonials').then(res => res.json()).then(d => { if (d.success) setTestimonials(d.data || []); }).catch(() => {});
+    fetch('/api/settings').then(res => res.json()).then(d => { if (d.success) setSettings(d.data); }).catch(() => {});
   }, []);
+
+  const defaultSlides = [
+    {
+      title: "Transforming Rural Youths into Global Technocrats",
+      subtitle: "Affiliated to VTU Belagavi, Approved by AICTE New Delhi, Accredited by NAAC with B++ Grade. Established in 2003 under S.V.M.V.V. Society in Lakshmeshwar.",
+      cta: "Explore Academic Departments",
+      cta_link: "/departments",
+      bg_image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1800&auto=format&fit=crop&q=80",
+      tag: "KEA CET: E167 • COMED-K: E099 • NAAC ACCREDITED"
+    },
+    {
+      title: "MELANZE: Annual National Techno-Cultural Fest & ICMRTET",
+      subtitle: "Join student innovators and researchers across Karnataka for flagship project exhibitions, C-Cube coding challenges, robotics arenas, international conferences, and grand cultural stages at our 45-acre Lakshmeshwar campus.",
+      cta: "Explore Melanze & Symposia",
+      cta_link: "/events",
+      bg_image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1800&auto=format&fit=crop&q=80",
+      tag: "ANNUAL TECHNO-CULTURAL FEST • SKSVMACET LAKSHMESHWAR"
+    },
+    {
+      title: "Top Corporate Recruitment for Engineering Batches",
+      subtitle: "Infosys, TCS, Wipro, Cognizant, Xoriant Solutions, Powercon, SLK Software, Continental & Bosch actively hire our graduates. Comprehensive 4-year training framework.",
+      cta: "Browse Recruiters & Placements",
+      cta_link: "/placements",
+      bg_image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1800&auto=format&fit=crop&q=80",
+      tag: "CAREER EXCELLENCE • TRAINING & PLACEMENT CELL"
+    }
+  ];
+
+  const heroSlides = slidesData.length > 0 ? slidesData : defaultSlides;
 
   // Hero carousel auto-rotate
   useEffect(() => {
+    if (heroSlides.length <= 1) return;
     const timer = setInterval(() => {
-      setHeroSlide(prev => (prev + 1) % 3);
+      setHeroSlide(prev => (prev + 1) % heroSlides.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [heroSlides.length]);
 
   const handleInquirySubmit = (e) => {
     e.preventDefault();
@@ -82,32 +109,7 @@ export default function HomePage() {
       .finally(() => setInquirySubmitting(false));
   };
 
-  const heroSlides = [
-    {
-      title: "Transforming Rural Youths into Global Technocrats",
-      subtitle: "Affiliated to VTU Belagavi, Approved by AICTE New Delhi, Accredited by NAAC with B++ Grade. Established in 2003 under S.V.M.V.V. Society in Lakshmeshwar.",
-      cta: "Explore Academic Departments",
-      ctaLink: "/departments",
-      bgImage: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1800&auto=format&fit=crop&q=80",
-      tag: "KEA CET: E167 • COMED-K: E099 • NAAC ACCREDITED"
-    },
-    {
-      title: "MELANZE: Annual National Techno-Cultural Fest & ICMRTET",
-      subtitle: "Join student innovators and researchers across Karnataka for flagship project exhibitions, C-Cube coding challenges, robotics arenas, international conferences, and grand cultural stages at our 45-acre Lakshmeshwar campus.",
-      cta: "Explore Melanze & Symposia",
-      ctaLink: "/events",
-      bgImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1800&auto=format&fit=crop&q=80",
-      tag: "ANNUAL TECHNO-CULTURAL FEST • SKSVMACET LAKSHMESHWAR"
-    },
-    {
-      title: "Top Corporate Recruitment for Engineering Batches",
-      subtitle: "Infosys, TCS, Wipro, Cognizant, Xoriant Solutions, Powercon, SLK Software, Continental & Bosch actively hire our graduates. Comprehensive 4-year training framework.",
-      cta: "Browse Recruiters & Placements",
-      ctaLink: "/placements",
-      bgImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1800&auto=format&fit=crop&q=80",
-      tag: "CAREER EXCELLENCE • TRAINING & PLACEMENT CELL"
-    }
-  ];
+  const currentSlide = heroSlides[heroSlide] || heroSlides[0];
 
   return (
     <div className="bg-[#faf8f5] min-h-screen text-stone-900">
@@ -116,14 +118,14 @@ export default function HomePage() {
       <section className="relative bg-[#140c08] text-white min-h-[560px] lg:min-h-[620px] flex items-center justify-center overflow-hidden border-b-4 border-yellow-500">
         {heroSlides.map((slide, index) => (
           <div
-            key={index}
+            key={slide.id || index}
             className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
               heroSlide === index ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'
             }`}
           >
             {/* Background Image */}
             <img
-              src={slide.bgImage}
+              src={slide.bg_image || slide.bgImage}
               alt={slide.title}
               className="w-full h-full object-cover object-center filter brightness-40"
             />
@@ -140,26 +142,26 @@ export default function HomePage() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-400/20 text-yellow-300 text-xs font-black uppercase tracking-wider border border-yellow-400/50 backdrop-blur-md">
               <Sparkles className="w-3.5 h-3.5 text-yellow-400" />
-              <span>{heroSlides[heroSlide].tag}</span>
+              <span>{currentSlide.tag}</span>
             </div>
 
             {/* Title */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-serif text-white tracking-tight leading-tight">
-              {heroSlides[heroSlide].title}
+              {currentSlide.title}
             </h1>
 
             {/* Subtitle */}
             <p className="text-sm sm:text-lg text-stone-300 leading-relaxed font-normal max-w-2xl">
-              {heroSlides[heroSlide].subtitle}
+              {currentSlide.subtitle}
             </p>
 
             {/* CTA Buttons (Yellow & White) */}
             <div className="pt-2 flex flex-wrap gap-4">
               <Link
-                to={heroSlides[heroSlide].ctaLink}
+                to={currentSlide.cta_link || currentSlide.ctaLink || '/departments'}
                 className="px-6 py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-stone-950 font-black text-sm shadow-xl flex items-center gap-2 transition-transform hover:-translate-y-0.5"
               >
-                <span>{heroSlides[heroSlide].cta}</span>
+                <span>{currentSlide.cta || 'Explore'}</span>
                 <ArrowRight className="w-4 h-4 text-stone-950" />
               </Link>
 
@@ -169,14 +171,6 @@ export default function HomePage() {
               >
                 Admissions 2026-27 (CET: E167)
               </a>
-
-              <Link
-                to="/admin"
-                className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-yellow-300 font-bold text-sm backdrop-blur-md border border-yellow-400/30 flex items-center gap-2 transition-colors"
-              >
-                <Shield className="w-4 h-4 text-yellow-400" />
-                <span>Admin</span>
-              </Link>
             </div>
           </div>
 
@@ -462,19 +456,19 @@ export default function HomePage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div className="p-4 rounded-xl bg-white/5 border border-yellow-400/20 backdrop-blur-sm">
-              <span className="block text-3xl sm:text-5xl font-black text-yellow-400 font-mono">23+</span>
+              <span className="block text-3xl sm:text-5xl font-black text-yellow-400 font-mono">{stats?.yearsOfExcellence || '23+'}</span>
               <span className="text-xs uppercase font-bold text-stone-200 mt-1 block">Years of Legacy</span>
               <span className="text-[11px] text-stone-400">Established 2003</span>
             </div>
 
             <div className="p-4 rounded-xl bg-white/5 border border-yellow-400/20 backdrop-blur-sm">
-              <span className="block text-3xl sm:text-5xl font-black text-yellow-400 font-mono">45+</span>
-              <span className="text-xs uppercase font-bold text-stone-200 mt-1 block">Acre Green Campus</span>
-              <span className="text-[11px] text-stone-400">Lakshmeshwar, Karnataka</span>
+              <span className="block text-3xl sm:text-5xl font-black text-yellow-400 font-mono">{stats?.totalStudents ? `${stats.totalStudents}+` : '45+'}</span>
+              <span className="text-xs uppercase font-bold text-stone-200 mt-1 block">{stats?.totalStudents ? 'Campus Students' : 'Acre Green Campus'}</span>
+              <span className="text-[11px] text-stone-400">{stats?.alumniCount ? `${stats.alumniCount}+ Alumni Network` : 'Lakshmeshwar, Karnataka'}</span>
             </div>
 
             <div className="p-4 rounded-xl bg-white/5 border border-yellow-400/20 backdrop-blur-sm">
-              <span className="block text-3xl sm:text-5xl font-black text-yellow-400 font-mono">92%+</span>
+              <span className="block text-3xl sm:text-5xl font-black text-yellow-400 font-mono">{stats?.placementRate || '92%+'}</span>
               <span className="text-xs uppercase font-bold text-stone-200 mt-1 block">Placement Success</span>
               <span className="text-[11px] text-stone-400">MNC & Core Industry Ties</span>
             </div>
@@ -708,6 +702,91 @@ export default function HomePage() {
       {/* 8. Our Esteemed Recruiters (Logo click directs to company websites) */}
       <RecruiterGrid showTitle={true} limit={null} />
 
+      {/* 8B. Campus Facilities & Gallery */}
+      {(facilities.length > 0 || gallery.length > 0) && (
+        <section className="py-16 bg-white border-t border-[#e7ded5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+            {facilities.length > 0 && (
+              <div>
+                <div className="mb-8">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#542d13] bg-[#fbf1dc] px-3 py-1 rounded-full border border-yellow-400/60">
+                    Campus Infrastructure
+                  </span>
+                  <h2 className="text-2xl sm:text-4xl font-black font-serif text-stone-900 mt-2">
+                    Campus Facilities
+                  </h2>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  {facilities.slice(0, 4).map((fac) => (
+                    <div key={fac.id} className="bg-[#faf8f5] rounded-2xl border border-[#e7ded5] overflow-hidden shadow-sm">
+                      {fac.image && <img src={fac.image} alt={fac.name} className="w-full h-36 object-cover" />}
+                      <div className="p-4 space-y-1.5">
+                        <span className="text-[10px] font-bold uppercase text-yellow-700">{fac.category}</span>
+                        <h3 className="font-bold text-sm text-stone-900">{fac.name}</h3>
+                        <p className="text-xs text-stone-600 line-clamp-2">{fac.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {gallery.length > 0 && (
+              <div>
+                <div className="mb-8">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#542d13] bg-[#fbf1dc] px-3 py-1 rounded-full border border-yellow-400/60">
+                    Life at SKSVMACET
+                  </span>
+                  <h2 className="text-2xl sm:text-4xl font-black font-serif text-stone-900 mt-2">
+                    Campus Gallery
+                  </h2>
+                </div>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  {gallery.slice(0, 8).map((g) => (
+                    <div key={g.id} className="group relative rounded-2xl overflow-hidden border border-[#e7ded5] bg-[#140c08] h-48">
+                      <img src={g.image_url} alt={g.title} className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#140c08] via-transparent to-transparent"></div>
+                      <div className="absolute bottom-3 left-3 right-3 text-white">
+                        <span className="text-[10px] uppercase font-bold text-yellow-400">{g.category}</span>
+                        <h4 className="text-xs font-bold line-clamp-1">{g.title}</h4>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* 8C. Student & Alumni Testimonials */}
+      {testimonials.length > 0 && (
+        <section className="py-14 bg-[#faf7f2] border-t border-[#e7ded5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#542d13] bg-[#fbf1dc] px-3 py-1 rounded-full border border-yellow-400/60">
+                Alumni & Student Voices
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-black font-serif text-stone-900 mt-2">
+                Student Testimonials
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {testimonials.slice(0, 6).map((t) => (
+                <div key={t.id} className="bg-white rounded-2xl p-6 border border-[#e7ded5] shadow-sm space-y-3">
+                  <div className="text-yellow-500 text-xs">{'★'.repeat(Math.min(5, Math.max(1, Number(t.rating) || 5)))}</div>
+                  <p className="text-xs text-stone-700 italic leading-relaxed">"{t.quote}"</p>
+                  <div className="pt-2 border-t border-stone-100">
+                    <div className="font-bold text-xs text-stone-900">{t.name}</div>
+                    <div className="text-[11px] text-stone-500">{t.role}{t.batch ? ` • ${t.batch}` : ''}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 9. Admissions & Inquiry Section (#admissions) */}
       <section className="py-16 bg-[#f7f2ea]" id="admissions">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -724,7 +803,7 @@ export default function HomePage() {
                     Admissions 2026-27 Open
                   </h2>
                   <p className="text-xs sm:text-sm text-stone-300 mt-2 leading-relaxed">
-                    Choose from 8 accredited B.E. programs under Visvesvaraya Technological University Belagavi.
+                    {settings?.admissions_note || 'Choose from 8 accredited B.E. programs under Visvesvaraya Technological University Belagavi.'}
                   </p>
                 </div>
 

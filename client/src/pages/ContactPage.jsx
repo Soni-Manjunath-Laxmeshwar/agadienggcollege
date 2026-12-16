@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   MapPin, Phone, Mail, Clock, Send, CheckCircle2,
   AlertCircle, Building2, Train, Plane, Bus
@@ -15,6 +15,16 @@ export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(null);
+  const [settings, setSettings] = useState(null);
+
+  useEffect(() => {
+    fetch('/api/settings')
+      .then((res) => res.json())
+      .then((d) => {
+        if (d.success) setSettings(d.data);
+      })
+      .catch(() => {});
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -78,9 +88,7 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-bold text-stone-900 text-sm">Campus Address</h3>
                   <p className="text-xs text-stone-600 mt-1 leading-relaxed">
-                    Smt. Kamala and Sri Venkappa M. Agadi College of Engineering & Technology (SKSVMACET)<br />
-                    Laxmeshwar - 582116, Gadag District,<br />
-                    Karnataka, India
+                    {settings?.contact_address || 'Smt. Kamala and Sri Venkappa M. Agadi College of Engineering & Technology (SKSVMACET), Laxmeshwar - 582116, Gadag District, Karnataka, India'}
                   </p>
                 </div>
               </div>
@@ -92,11 +100,11 @@ export default function ContactPage() {
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-yellow-600 flex-shrink-0" />
-                  <span><strong>Administrative Office:</strong> +91 8378 267101 / +91 9480 382894</span>
+                  <span><strong>Administrative Office:</strong> {settings?.contact_phone || '+91 8378 267101 / +91 9480 382894'}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-yellow-600 flex-shrink-0" />
-                  <span>principal@agadiengcollege.com / info@agadiengcollege.com</span>
+                  <span>{settings?.contact_email || 'principal@agadiengcollege.com / info@agadiengcollege.com'}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Clock className="w-4 h-4 text-yellow-600 flex-shrink-0" />
@@ -138,6 +146,18 @@ export default function ContactPage() {
                 </li>
               </ul>
             </div>
+
+            {settings?.google_maps_embed_url && (
+              <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+                <iframe
+                  title="SKSVMACET Campus Map"
+                  src={settings.google_maps_embed_url}
+                  className="w-full h-56 border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            )}
 
           </div>
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   GraduationCap, MapPin, Phone, Mail, Globe, ShieldCheck,
@@ -6,6 +6,17 @@ import {
 } from 'lucide-react';
 
 export default function Footer() {
+  const [settings, setSettings] = useState(null);
+
+  useEffect(() => {
+    fetch('/api/settings')
+      .then((res) => res.json())
+      .then((d) => {
+        if (d.success) setSettings(d.data);
+      })
+      .catch(() => {});
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -164,9 +175,7 @@ export default function Footer() {
             <div className="flex items-start gap-2.5 text-xs text-stone-300">
               <MapPin className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
               <span>
-                SKSVMACET Campus,<br />
-                Near Laxmeshwar Railway Station,<br />
-                Lakshmeshwar - 582116, Gadag Dist, Karnataka
+                {settings?.contact_address || 'SKSVMACET Campus, Near Laxmeshwar Railway Station, Lakshmeshwar - 582116, Gadag Dist, Karnataka'}
               </span>
             </div>
 
@@ -177,13 +186,22 @@ export default function Footer() {
 
             <div className="flex items-center gap-2.5 text-xs text-stone-300">
               <Phone className="w-4 h-4 text-yellow-400 flex-shrink-0" />
-              <span>Office: +91 8378 267101 / +91 9480 382894</span>
+              <span>Office: {settings?.contact_phone || '+91 8378 267101 / +91 9480 382894'}</span>
             </div>
 
             <div className="flex items-center gap-2.5 text-xs text-stone-300">
               <Mail className="w-4 h-4 text-yellow-400 flex-shrink-0" />
-              <span>principal@agadiengcollege.com</span>
+              <span>{settings?.contact_email || 'principal@agadiengcollege.com'}</span>
             </div>
+
+            {(settings?.facebook_url || settings?.instagram_url || settings?.youtube_url || settings?.linkedin_url) && (
+              <div className="flex flex-wrap gap-2 pt-1 text-[11px]">
+                {settings.facebook_url && <a href={settings.facebook_url} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-[#24130a] text-yellow-300 border border-yellow-500/30 hover:bg-yellow-400 hover:text-stone-950 transition-colors">Facebook</a>}
+                {settings.instagram_url && <a href={settings.instagram_url} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-[#24130a] text-yellow-300 border border-yellow-500/30 hover:bg-yellow-400 hover:text-stone-950 transition-colors">Instagram</a>}
+                {settings.youtube_url && <a href={settings.youtube_url} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-[#24130a] text-yellow-300 border border-yellow-500/30 hover:bg-yellow-400 hover:text-stone-950 transition-colors">YouTube</a>}
+                {settings.linkedin_url && <a href={settings.linkedin_url} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1 rounded bg-[#24130a] text-yellow-300 border border-yellow-500/30 hover:bg-yellow-400 hover:text-stone-950 transition-colors">LinkedIn</a>}
+              </div>
+            )}
 
             <div className="pt-2">
               <div className="text-[11px] bg-[#24130a] p-2.5 rounded-lg border border-yellow-500/30">

@@ -47,7 +47,7 @@ async function execute(sql, params = []) {
     let i = 1;
     let pgSql = sql.replace(/\?/g, () => `$${i++}`);
     const isInsert = /^\s*insert\s+into/i.test(pgSql);
-    if (isInsert && !/returning/i.test(pgSql)) {
+    if (isInsert && !/\breturning\b/i.test(pgSql)) {
       pgSql += ' RETURNING id';
     }
     const res = await pgPool.query(pgSql, params);
@@ -59,10 +59,212 @@ async function execute(sql, params = []) {
   }
 }
 
+const DEFAULT_SETTINGS = {
+  admissions_note: 'Admissions are through the state CET / COMEDK counselling for UG, subject to VTU & AICTE norms. Submit the Admission Enquiry form and our office will contact you.',
+  total_students: '1850',
+  alumni_count: '6500',
+  years_of_excellence: '23',
+  placement_rate: '92%+',
+  highest_package: '₹8.50 LPA',
+  contact_address: 'SKSVMACET Campus, Near Laxmeshwar Railway Station, Lakshmeshwar - 582116, Gadag District, Karnataka',
+  contact_phone: '+91 8378 267101 / +91 9686042385',
+  contact_email: 'principal@agadiengcollege.com',
+  google_maps_embed_url: 'https://www.google.com/maps?q=SKSVMACET+Lakshmeshwar&output=embed',
+  facebook_url: 'https://www.facebook.com',
+  instagram_url: 'https://www.instagram.com',
+  youtube_url: 'https://www.youtube.com',
+  linkedin_url: 'https://www.linkedin.com'
+};
+
+async function seedExtensionDefaults() {
+  const slideRow = await queryOne('SELECT count(*) as count FROM hero_slides');
+  if (Number(slideRow?.count || 0) === 0) {
+    const defaultSlides = [
+      {
+        title: 'Transforming Rural Youths into Global Technocrats',
+        subtitle: 'Affiliated to VTU Belagavi, Approved by AICTE New Delhi, Accredited by NAAC with B++ Grade. Established in 2003 under S.V.M.V.V. Society in Lakshmeshwar.',
+        cta: 'Explore Academic Departments',
+        cta_link: '/departments',
+        bg_image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1800&auto=format&fit=crop&q=80',
+        tag: 'KEA CET: E167 • COMED-K: E099 • NAAC ACCREDITED',
+        sort_order: 1
+      },
+      {
+        title: 'MELANZE: Annual National Techno-Cultural Fest & ICMRTET',
+        subtitle: 'Join student innovators and researchers across Karnataka for flagship project exhibitions, C-Cube coding challenges, robotics arenas, international conferences, and grand cultural stages at our 45-acre Lakshmeshwar campus.',
+        cta: 'Explore Melanze & Symposia',
+        cta_link: '/events',
+        bg_image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1800&auto=format&fit=crop&q=80',
+        tag: 'ANNUAL TECHNO-CULTURAL FEST • SKSVMACET LAKSHMESHWAR',
+        sort_order: 2
+      },
+      {
+        title: 'Top Corporate Recruitment for Engineering Batches',
+        subtitle: 'Infosys, TCS, Wipro, Cognizant, Xoriant Solutions, Powercon, SLK Software, Continental & Bosch actively hire our graduates. Comprehensive 4-year training framework.',
+        cta: 'Browse Recruiters & Placements',
+        cta_link: '/placements',
+        bg_image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1800&auto=format&fit=crop&q=80',
+        tag: 'CAREER EXCELLENCE • TRAINING & PLACEMENT CELL',
+        sort_order: 3
+      }
+    ];
+    for (const s of defaultSlides) {
+      await execute(
+        'INSERT INTO hero_slides (title, subtitle, tag, cta, cta_link, bg_image, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        [s.title, s.subtitle, s.tag, s.cta, s.cta_link, s.bg_image, s.sort_order]
+      );
+    }
+  }
+
+  const courseRow = await queryOne('SELECT count(*) as count FROM courses');
+  if (Number(courseRow?.count || 0) === 0) {
+    const defaultCourses = [
+      { title: 'B.E. Computer Science & Engineering', code: 'CSE', department_id: 'cse', degree: 'B.E.', duration: '4 Years', intake: 120, eligibility: 'II PUC / 10+2 with Physics & Mathematics (45% Gen / 40% Cat), KCET / COMED-K', description: 'Flagship undergraduate program covering algorithms, cloud systems, databases, AI, and full-stack engineering.' },
+      { title: 'B.E. CSE (Artificial Intelligence & ML)', code: 'AI & ML', department_id: 'aiml', degree: 'B.E.', duration: '4 Years', intake: 60, eligibility: 'II PUC / 10+2 with Physics & Mathematics, KCET / COMED-K', description: 'Specialized B.E. program in neural networks, deep learning, NLP, computer vision, and data engineering.' },
+      { title: 'B.E. Electronics & Communication Engineering', code: 'ECE', department_id: 'ece', degree: 'B.E.', duration: '4 Years', intake: 120, eligibility: 'II PUC / 10+2 with Physics & Mathematics, KCET / COMED-K', description: 'Focuses on VLSI design, embedded systems, IoT sensor networks, DSP, and modern communication technologies.' },
+      { title: 'B.E. Electrical & Electronics Engineering', code: 'EEE', department_id: 'eee', degree: 'B.E.', duration: '4 Years', intake: 60, eligibility: 'II PUC / 10+2 with Physics & Mathematics, KCET / COMED-K', description: 'Covers power systems, electrical machines, smart grids, EV drives, and renewable solar integration.' },
+      { title: 'B.E. Civil Engineering', code: 'CV', department_id: 'civil', degree: 'B.E.', duration: '4 Years', intake: 60, eligibility: 'II PUC / 10+2 with Physics & Mathematics, KCET / COMED-K', description: 'Training in structural design, geotechnical soil mechanics, Total Station surveying, and sustainable construction.' },
+      { title: 'B.E. Mechanical Engineering', code: 'ME', department_id: 'mech', degree: 'B.E.', duration: '4 Years', intake: 60, eligibility: 'II PUC / 10+2 with Physics & Mathematics, KCET / COMED-K', description: 'Encompasses thermodynamics, machine design, CAD/CAM manufacturing, CNC machining, and robotics.' },
+      { title: 'B.E. Information Science & Engineering', code: 'ISE', department_id: 'ise', degree: 'B.E.', duration: '4 Years', intake: 60, eligibility: 'II PUC / 10+2 with Physics & Mathematics, KCET / COMED-K', description: 'Software architecture, enterprise data management, cybersecurity, web & mobile application development.' }
+    ];
+    for (const c of defaultCourses) {
+      await execute(
+        'INSERT INTO courses (title, code, department_id, degree, duration, intake, eligibility, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        [c.title, c.code, c.department_id, c.degree, c.duration, c.intake, c.eligibility, c.description]
+      );
+    }
+  }
+
+  const facilityRow = await queryOne('SELECT count(*) as count FROM facilities');
+  if (Number(facilityRow?.count || 0) === 0) {
+    const defaultFacilities = [
+      { name: 'Prof. Venkata Subba Setti Central Library', category: 'Library & Learning', location: 'Central Academic Block (919.9 Sq.m)', capacity: '250 Seating Capacity', description: 'Houses 38,322+ print volumes, 4,926+ titles, Koha OPAC automation, IEEE ASPP, ScienceDirect, and Knimbus digital access.', image: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1200&auto=format&fit=crop&q=80' },
+      { name: 'Campus Auditorium & Seminar Complex', category: 'Auditorium', location: 'Main Block Ground Floor', capacity: '600+ Seats', description: 'Air-conditioned auditorium hosting international conferences (ICMRTET), Melanze cultural fests, and corporate placement talks.', image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&auto=format&fit=crop&q=80' },
+      { name: 'Separate Boys & Girls Hostels', category: 'Hostel & Dining', location: '45-Acre Residential Zone', capacity: '700+ Residents', description: 'Wi-Fi enabled residential hostels with hygienic dining halls, 24/7 security, reading rooms, and solar water heating.', image: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1200&auto=format&fit=crop&q=80' },
+      { name: 'Sports Complex & Open Ground', category: 'Sports & Wellness', location: 'South Campus Grounds', capacity: 'Multi-Sport Arena', description: 'Cricket ground, basketball & volleyball courts, athletics track, and indoor gymnasium for student fitness.', image: 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?w=1200&auto=format&fit=crop&q=80' }
+    ];
+    for (const f of defaultFacilities) {
+      await execute(
+        'INSERT INTO facilities (name, category, location, capacity, description, image) VALUES (?, ?, ?, ?, ?, ?)',
+        [f.name, f.category, f.location, f.capacity, f.description, f.image]
+      );
+    }
+  }
+
+  const galleryRow = await queryOne('SELECT count(*) as count FROM gallery');
+  if (Number(galleryRow?.count || 0) === 0) {
+    const defaultGallery = [
+      { title: '45-Acre Green Engineering Campus', category: 'Campus', image_url: 'https://images.unsplash.com/photo-1562774053-701939374585?w=1200&auto=format&fit=crop&q=80', caption: 'Academic blocks and serene campus avenues at Lakshmeshwar.' },
+      { title: 'High-Performance Computing Lab', category: 'Laboratories', image_url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&auto=format&fit=crop&q=80', caption: 'Modern CSE & AI/ML workstations for coding and research projects.' },
+      { title: 'Melanze Techno-Cultural Symposium', category: 'Events', image_url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1200&auto=format&fit=crop&q=80', caption: 'Annual student innovation showcase and project exhibition.' },
+      { title: 'Central Library Learning Hall', category: 'Library', image_url: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&auto=format&fit=crop&q=80', caption: 'Prof. Venkata Subba Setti Central Library reading zone.' }
+    ];
+    for (const g of defaultGallery) {
+      await execute(
+        'INSERT INTO gallery (title, category, image_url, caption, created_at) VALUES (?, ?, ?, ?, ?)',
+        [g.title, g.category, g.image_url, g.caption, new Date().toISOString()]
+      );
+    }
+  }
+
+  const testRow = await queryOne('SELECT count(*) as count FROM testimonials');
+  if (Number(testRow?.count || 0) === 0) {
+    const defaultTestimonials = [
+      { name: 'Ananya Kulkarni', role: 'Software Engineer, Infosys', batch: 'B.E. CSE (2024 Batch)', quote: 'The C-Cube coding club, dedicated faculty mentorship, and placement bootcamps at SKSVMACET gave me the confidence to crack campus recruitment in my seventh semester.', rating: 5, photo_url: '' },
+      { name: 'Prashant Patil', role: 'Design Engineer, Bosch', batch: 'B.E. Mechanical (2023 Batch)', quote: 'Hands-on CAD/CAM training and TORQUE technical competitions helped bridge classroom fundamentals with real automotive industry expectations.', rating: 5, photo_url: '' },
+      { name: 'Sneha Deshpande', role: 'Embedded Systems Engineer, Continental', batch: 'B.E. ECE (2024 Batch)', quote: 'Our VLSI and microcontroller labs along with faculty guidance for VTU projects prepared me seamlessly for core electronics interviews.', rating: 5, photo_url: '' }
+    ];
+    for (const t of defaultTestimonials) {
+      await execute(
+        'INSERT INTO testimonials (name, role, batch, quote, rating, photo_url) VALUES (?, ?, ?, ?, ?, ?)',
+        [t.name, t.role, t.batch, t.quote, t.rating, t.photo_url]
+      );
+    }
+  }
+
+  for (const [key, val] of Object.entries(DEFAULT_SETTINGS)) {
+    const existing = await queryOne('SELECT id FROM site_settings WHERE setting_key = ?', [key]);
+    if (!existing) {
+      await execute('INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?)', [key, String(val)]);
+    }
+  }
+}
+
+let initPromise = null;
+
 function initDb() {
+  if (initPromise) return initPromise;
+
   if (isPg) {
-    console.log('>>> Cloud database mode active: skipping local SQLite init.');
-    return;
+    initPromise = (async () => {
+      console.log('>>> Cloud database mode active: ensuring extended portal tables...');
+      await pgPool.query(`
+        CREATE TABLE IF NOT EXISTS hero_slides (
+          id SERIAL PRIMARY KEY,
+          title TEXT NOT NULL,
+          subtitle TEXT,
+          tag TEXT,
+          cta TEXT,
+          cta_link TEXT,
+          bg_image TEXT,
+          sort_order INTEGER DEFAULT 1
+        );
+        CREATE TABLE IF NOT EXISTS courses (
+          id SERIAL PRIMARY KEY,
+          title TEXT NOT NULL,
+          code TEXT NOT NULL,
+          department_id TEXT,
+          degree TEXT,
+          duration TEXT,
+          intake INTEGER DEFAULT 60,
+          eligibility TEXT,
+          description TEXT
+        );
+        CREATE TABLE IF NOT EXISTS facilities (
+          id SERIAL PRIMARY KEY,
+          name TEXT NOT NULL,
+          category TEXT,
+          location TEXT,
+          capacity TEXT,
+          description TEXT,
+          image TEXT
+        );
+        CREATE TABLE IF NOT EXISTS gallery (
+          id SERIAL PRIMARY KEY,
+          title TEXT NOT NULL,
+          category TEXT,
+          image_url TEXT NOT NULL,
+          caption TEXT,
+          created_at TEXT
+        );
+        CREATE TABLE IF NOT EXISTS testimonials (
+          id SERIAL PRIMARY KEY,
+          name TEXT NOT NULL,
+          role TEXT,
+          batch TEXT,
+          quote TEXT NOT NULL,
+          rating INTEGER DEFAULT 5,
+          photo_url TEXT
+        );
+        CREATE TABLE IF NOT EXISTS site_settings (
+          id SERIAL PRIMARY KEY,
+          setting_key TEXT UNIQUE NOT NULL,
+          setting_value TEXT
+        );
+        CREATE TABLE IF NOT EXISTS admin_users (
+          id SERIAL PRIMARY KEY,
+          username TEXT UNIQUE NOT NULL,
+          password_hash TEXT NOT NULL,
+          full_name TEXT,
+          role TEXT DEFAULT 'Admin',
+          created_at TEXT
+        );
+      `);
+      await seedExtensionDefaults();
+    })().catch((err) => {
+      console.error('PostgreSQL schema initialization warning:', err.message);
+    });
+    return initPromise;
   }
   // Create tables
   db.exec(`
@@ -188,6 +390,73 @@ function initDb() {
       created_at TEXT DEFAULT (datetime('now')),
       status TEXT DEFAULT 'New'
     );
+
+    CREATE TABLE IF NOT EXISTS hero_slides (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      subtitle TEXT,
+      tag TEXT,
+      cta TEXT,
+      cta_link TEXT,
+      bg_image TEXT,
+      sort_order INTEGER DEFAULT 1
+    );
+
+    CREATE TABLE IF NOT EXISTS courses (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      code TEXT NOT NULL,
+      department_id TEXT,
+      degree TEXT,
+      duration TEXT,
+      intake INTEGER DEFAULT 60,
+      eligibility TEXT,
+      description TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS facilities (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      category TEXT,
+      location TEXT,
+      capacity TEXT,
+      description TEXT,
+      image TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS gallery (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      category TEXT,
+      image_url TEXT NOT NULL,
+      caption TEXT,
+      created_at TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS testimonials (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      role TEXT,
+      batch TEXT,
+      quote TEXT NOT NULL,
+      rating INTEGER DEFAULT 5,
+      photo_url TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS site_settings (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      setting_key TEXT UNIQUE NOT NULL,
+      setting_value TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS admin_users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      username TEXT UNIQUE NOT NULL,
+      password_hash TEXT NOT NULL,
+      full_name TEXT,
+      role TEXT DEFAULT 'Admin',
+      created_at TEXT
+    );
   `);
 
   // Migration: ensure phone column exists in faculty table
@@ -199,6 +468,8 @@ function initDb() {
   } catch (e) {}
 
   seedDataIfEmpty();
+  initPromise = seedExtensionDefaults();
+  return initPromise;
 }
 
 function seedDataIfEmpty() {
@@ -2039,6 +2310,7 @@ function seedDataIfEmpty() {
 module.exports = {
   db,
   initDb,
+  DEFAULT_SETTINGS,
   query,
   queryOne,
   execute,
