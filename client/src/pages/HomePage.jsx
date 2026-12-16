@@ -1004,31 +1004,62 @@ export default function HomePage() {
             const googleMapsUrl = rawMapUrl && !rawMapUrl.includes('/embed')
               ? rawMapUrl.replace(/[?&]output=embed/i, '')
               : 'https://www.google.com/maps/search/?api=1&query=SKSVMACET+Lakshmeshwar+Gadag+Karnataka+582116';
-            const youtubeUrl = settings?.youtube_url || 'https://www.youtube.com/results?search_query=SKSVMACET+Lakshmeshwar';
+            const youtubeUrl = (settings?.youtube_url && settings.youtube_url !== 'https://www.youtube.com')
+              ? settings.youtube_url
+              : 'https://www.youtube.com/@sksvmacetlakshmeshwar616';
             const addressText = settings?.contact_address || 'SH 6, Savanur Road, Gulaganjikoppa, Lakshmeshwar, Gadag District, Karnataka 582116';
 
             return (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                {/* Left: Map Card directing to Google Maps */}
-                <div className="lg:col-span-7 rounded-3xl border border-[#e7ded5] bg-gradient-to-br from-slate-100 via-[#fdf7e7] to-stone-100 p-10 sm:p-14 flex flex-col items-center justify-center text-center shadow-sm min-h-[300px]">
-                  <div className="w-24 h-24 rounded-full bg-amber-100/70 border border-amber-200 flex items-center justify-center mb-5">
-                    <div className="w-14 h-14 rounded-full bg-red-50 border border-red-200 flex items-center justify-center">
-                      <MapPin className="w-7 h-7 text-red-600" />
+                {/* Left: Stylized Map Card with SKSVMACET Crest Pin directing to Google Maps */}
+                <div className="lg:col-span-7 relative overflow-hidden rounded-3xl border-2 border-yellow-500/40 bg-gradient-to-br from-[#fdf8ed] via-white to-[#f6efe2] p-10 sm:p-14 flex flex-col items-center justify-center text-center shadow-md min-h-[320px]">
+                  {/* Subtle Map Grid Pattern & Radial Glow */}
+                  <div
+                    className="absolute inset-0 opacity-45 pointer-events-none"
+                    style={{
+                      backgroundImage: 'linear-gradient(to right, #e5dac8 1px, transparent 1px), linear-gradient(to bottom, #e5dac8 1px, transparent 1px)',
+                      backgroundSize: '36px 36px'
+                    }}
+                  />
+                  <div className="absolute w-72 h-72 rounded-full bg-yellow-300/25 blur-3xl pointer-events-none" />
+
+                  <span className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2b1408] text-yellow-300 text-[10px] font-bold uppercase tracking-wider border border-yellow-500/40 shadow-sm mb-6">
+                    <MapPin className="w-3 h-3 text-yellow-400" />
+                    <span>Campus Location Pin</span>
+                  </span>
+
+                  {/* Attractive Emblem + Map Pin Marker */}
+                  <div className="relative z-10 mb-5 flex flex-col items-center">
+                    <div className="relative flex items-center justify-center">
+                      <span className="absolute w-32 h-32 rounded-full border-2 border-yellow-400/50 animate-ping" style={{ animationDuration: '2.8s' }} />
+                      <div className="w-28 h-28 rounded-full bg-gradient-to-br from-yellow-300/40 via-amber-100/60 to-yellow-500/30 p-2 shadow-lg border border-yellow-400/60 flex items-center justify-center">
+                        <div className="w-full h-full rounded-full bg-white p-2 border-2 border-[#2b1408] shadow-inner flex items-center justify-center">
+                          <img
+                            src="/images/clg-logo.png"
+                            alt="SKSVMACET Official Crest"
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                      </div>
+                      <div className="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-red-600 text-white border-2 border-white shadow-md flex items-center justify-center">
+                        <MapPin className="w-4 h-4 fill-white/25" />
+                      </div>
                     </div>
+                    <div className="w-3 h-3 bg-[#2b1408] rotate-45 -mt-1.5 border-r border-b border-yellow-400/60" />
                   </div>
 
-                  <h3 className="text-xl font-black text-stone-900 font-serif">
+                  <h3 className="relative z-10 text-xl sm:text-2xl font-black text-[#1c0f08] font-serif">
                     SKSVMACET
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1 mb-5">
-                    Lakshmeshwar, Gadag, Karnataka
+                  <p className="relative z-10 text-xs sm:text-sm text-stone-600 mt-1 mb-5 font-medium">
+                    Lakshmeshwar, Gadag, Karnataka - 582116
                   </p>
 
                   <a
                     href={googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-yellow-400 hover:bg-yellow-300 text-stone-950 font-black text-xs sm:text-sm shadow-md transition-transform hover:-translate-y-0.5"
+                    className="relative z-10 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 text-stone-950 font-black text-xs sm:text-sm shadow-lg border border-yellow-300 transition-transform hover:-translate-y-0.5"
                   >
                     <span>Open in Google Maps</span>
                     <ExternalLink className="w-4 h-4" />
@@ -1065,7 +1096,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <div className="text-sm font-black text-stone-900">Watch us on YouTube</div>
-                      <div className="text-xs text-stone-500">SKSVMACET Lakshmeshwar</div>
+                      <div className="text-xs text-stone-500">SKSVMACET Lakshmeshwar (@sksvmacetlakshmeshwar616)</div>
                     </div>
                   </a>
                 </div>

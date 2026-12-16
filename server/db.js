@@ -72,7 +72,7 @@ const DEFAULT_SETTINGS = {
   google_maps_embed_url: 'https://www.google.com/maps?q=SKSVMACET+Lakshmeshwar&output=embed',
   facebook_url: 'https://www.facebook.com',
   instagram_url: 'https://www.instagram.com',
-  youtube_url: 'https://www.youtube.com',
+  youtube_url: 'https://www.youtube.com/@sksvmacetlakshmeshwar616',
   linkedin_url: 'https://www.linkedin.com'
 };
 
@@ -183,9 +183,11 @@ async function seedExtensionDefaults() {
   }
 
   for (const [key, val] of Object.entries(DEFAULT_SETTINGS)) {
-    const existing = await queryOne('SELECT id FROM site_settings WHERE setting_key = ?', [key]);
+    const existing = await queryOne('SELECT id, setting_value FROM site_settings WHERE setting_key = ?', [key]);
     if (!existing) {
       await execute('INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?)', [key, String(val)]);
+    } else if (key === 'youtube_url' && existing.setting_value === 'https://www.youtube.com') {
+      await execute('UPDATE site_settings SET setting_value = ? WHERE id = ?', [String(val), existing.id]);
     }
   }
 }
