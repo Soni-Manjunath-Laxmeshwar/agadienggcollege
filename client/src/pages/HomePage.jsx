@@ -1028,24 +1028,33 @@ export default function HomePage() {
                     <span>Campus Location Pin</span>
                   </span>
 
-                  {/* Attractive Emblem + Map Pin Marker */}
-                  <div className="relative z-10 mb-5 flex flex-col items-center">
-                    <div className="relative flex items-center justify-center">
-                      <span className="absolute w-32 h-32 rounded-full border-2 border-yellow-400/50 animate-ping" style={{ animationDuration: '2.8s' }} />
-                      <div className="w-28 h-28 rounded-full bg-gradient-to-br from-yellow-300/40 via-amber-100/60 to-yellow-500/30 p-2 shadow-lg border border-yellow-400/60 flex items-center justify-center">
-                        <div className="w-full h-full rounded-full bg-white p-2 border-2 border-[#2b1408] shadow-inner flex items-center justify-center">
-                          <img
-                            src="/images/clg-logo.png"
-                            alt="SKSVMACET Official Crest"
-                            className="w-full h-full object-contain"
+                  {/* Red Map Pin Symbol with Animated Red Circular Waves */}
+                  <div className="relative z-10 mb-6 flex items-center justify-center">
+                    <span
+                      className="absolute w-36 h-36 rounded-full border-2 border-red-400/45 animate-ping"
+                      style={{ animationDuration: '2.8s' }}
+                    />
+                    <span
+                      className="absolute w-28 h-28 rounded-full border border-red-400/55 animate-ping"
+                      style={{ animationDuration: '2.8s', animationDelay: '0.9s' }}
+                    />
+                    <div className="w-28 h-28 rounded-full bg-red-50/40 border-4 border-red-100/80 flex items-center justify-center shadow-sm">
+                      <div className="w-20 h-20 rounded-full bg-amber-50/70 border-2 border-red-300 flex items-center justify-center">
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="w-11 h-11 drop-shadow-sm"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                            fill="#dc2626"
+                            stroke="#991b1b"
+                            strokeWidth="1.4"
                           />
-                        </div>
-                      </div>
-                      <div className="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-red-600 text-white border-2 border-white shadow-md flex items-center justify-center">
-                        <MapPin className="w-4 h-4 fill-white/25" />
+                          <circle cx="12" cy="9" r="3" fill="#ef4444" stroke="#991b1b" strokeWidth="1.4" />
+                        </svg>
                       </div>
                     </div>
-                    <div className="w-3 h-3 bg-[#2b1408] rotate-45 -mt-1.5 border-r border-b border-yellow-400/60" />
                   </div>
 
                   <h3 className="relative z-10 text-xl sm:text-2xl font-black text-[#1c0f08] font-serif">
