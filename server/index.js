@@ -423,7 +423,7 @@ app.post('/api/events', authMiddleware, async (req, res) => {
       event_time || '',
       venue || 'Campus Auditorium',
       description || '',
-      banner_image || 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&auto=format&fit=crop&q=80',
+      banner_image || 'https://agadiengcollege.com/wp-content/uploads/2026/07/Corporate-Day-Celebration-2026.jpg',
       is_featured ? 1 : 0,
       is_banner ? 1 : 0,
       registration_link || '',

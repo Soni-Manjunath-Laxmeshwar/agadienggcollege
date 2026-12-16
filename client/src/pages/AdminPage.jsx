@@ -323,7 +323,7 @@ export default function AdminPage() {
         { name: 'sort_order', label: 'Display Order', type: 'number', defaultValue: 1 },
         { name: 'cta', label: 'Button Label', defaultValue: 'Explore Departments' },
         { name: 'cta_link', label: 'Button Link', defaultValue: '/departments', placeholder: '/departments or /events' },
-        { name: 'bg_image', label: 'Background Image URL', type: 'url', fullWidth: true, placeholder: 'https://images.unsplash.com/...' },
+        { name: 'bg_image', label: 'Background Image URL', type: 'url', fullWidth: true, placeholder: 'https://agadiengcollege.com/wp-content/uploads/...' },
         { name: 'subtitle', label: 'Slide Description', type: 'textarea', fullWidth: true }
       ],
       columns: [
@@ -496,7 +496,7 @@ export default function AdminPage() {
         { name: 'event_date', label: 'Event Date', required: true, placeholder: 'e.g. April 10-11, 2026' },
         { name: 'venue', label: 'Venue', defaultValue: 'Campus Auditorium, SKSVMACET Laxmeshwar' },
         { name: 'organizer', label: 'Organizer', defaultValue: 'SKSVMACET' },
-        { name: 'banner_image', label: 'Banner Image URL', type: 'url', fullWidth: true, defaultValue: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&auto=format&fit=crop&q=80' },
+        { name: 'banner_image', label: 'Banner Image URL', type: 'url', fullWidth: true, defaultValue: 'https://agadiengcollege.com/wp-content/uploads/2026/07/Corporate-Day-Celebration-2026.jpg' },
         { name: 'registration_link', label: 'Registration Link', type: 'url', fullWidth: true, defaultValue: 'https://agadiengcollege.com/register' },
         { name: 'description', label: 'Description', type: 'textarea', fullWidth: true },
         { name: 'is_banner', label: 'Feature in Live Banner', type: 'checkbox', defaultValue: 1 },

@@ -48,7 +48,7 @@ export default function HomePage() {
       subtitle: "Affiliated to VTU Belagavi, Approved by AICTE New Delhi, Accredited by NAAC with B++ Grade. Established in 2003 under S.V.M.V.V. Society in Lakshmeshwar.",
       cta: "Explore Academic Departments",
       cta_link: "/departments",
-      bg_image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1800&auto=format&fit=crop&q=80",
+      bg_image: "https://agadiengcollege.com/wp-content/uploads/2023/10/Drone-view.jpg",
       tag: "KEA CET: E167 • COMED-K: E099 • NAAC ACCREDITED"
     },
     {
@@ -56,7 +56,7 @@ export default function HomePage() {
       subtitle: "Join student innovators and researchers across Karnataka for flagship project exhibitions, C-Cube coding challenges, robotics arenas, international conferences, and grand cultural stages at our 45-acre Lakshmeshwar campus.",
       cta: "Explore Melanze & Symposia",
       cta_link: "/events",
-      bg_image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1800&auto=format&fit=crop&q=80",
+      bg_image: "https://agadiengcollege.com/wp-content/uploads/2026/07/Corporate-Day-Celebration-2026.jpg",
       tag: "ANNUAL TECHNO-CULTURAL FEST • SKSVMACET LAKSHMESHWAR"
     },
     {
@@ -64,7 +64,7 @@ export default function HomePage() {
       subtitle: "Infosys, TCS, Wipro, Cognizant, Xoriant Solutions, Powercon, SLK Software, Continental & Bosch actively hire our graduates. Comprehensive 4-year training framework.",
       cta: "Browse Recruiters & Placements",
       cta_link: "/placements",
-      bg_image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1800&auto=format&fit=crop&q=80",
+      bg_image: "https://agadiengcollege.com/wp-content/uploads/2026/12/123-students-placed.jpeg",
       tag: "CAREER EXCELLENCE • TRAINING & PLACEMENT CELL"
     }
   ];

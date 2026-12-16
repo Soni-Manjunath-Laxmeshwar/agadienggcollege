@@ -85,7 +85,7 @@ async function seedExtensionDefaults() {
         subtitle: 'Affiliated to VTU Belagavi, Approved by AICTE New Delhi, Accredited by NAAC with B++ Grade. Established in 2003 under S.V.M.V.V. Society in Lakshmeshwar.',
         cta: 'Explore Academic Departments',
         cta_link: '/departments',
-        bg_image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1800&auto=format&fit=crop&q=80',
+        bg_image: 'https://agadiengcollege.com/wp-content/uploads/2023/10/Drone-view.jpg',
         tag: 'KEA CET: E167 • COMED-K: E099 • NAAC ACCREDITED',
         sort_order: 1
       },
@@ -94,7 +94,7 @@ async function seedExtensionDefaults() {
         subtitle: 'Join student innovators and researchers across Karnataka for flagship project exhibitions, C-Cube coding challenges, robotics arenas, international conferences, and grand cultural stages at our 45-acre Lakshmeshwar campus.',
         cta: 'Explore Melanze & Symposia',
         cta_link: '/events',
-        bg_image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1800&auto=format&fit=crop&q=80',
+        bg_image: 'https://agadiengcollege.com/wp-content/uploads/2026/07/Corporate-Day-Celebration-2026.jpg',
         tag: 'ANNUAL TECHNO-CULTURAL FEST • SKSVMACET LAKSHMESHWAR',
         sort_order: 2
       },
@@ -103,7 +103,7 @@ async function seedExtensionDefaults() {
         subtitle: 'Infosys, TCS, Wipro, Cognizant, Xoriant Solutions, Powercon, SLK Software, Continental & Bosch actively hire our graduates. Comprehensive 4-year training framework.',
         cta: 'Browse Recruiters & Placements',
         cta_link: '/placements',
-        bg_image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1800&auto=format&fit=crop&q=80',
+        bg_image: 'https://agadiengcollege.com/wp-content/uploads/2026/12/123-students-placed.jpeg',
         tag: 'CAREER EXCELLENCE • TRAINING & PLACEMENT CELL',
         sort_order: 3
       }
@@ -138,10 +138,10 @@ async function seedExtensionDefaults() {
   const facilityRow = await queryOne('SELECT count(*) as count FROM facilities');
   if (Number(facilityRow?.count || 0) === 0) {
     const defaultFacilities = [
-      { name: 'Prof. Venkata Subba Setti Central Library', category: 'Library & Learning', location: 'Central Academic Block (919.9 Sq.m)', capacity: '250 Seating Capacity', description: 'Houses 38,322+ print volumes, 4,926+ titles, Koha OPAC automation, IEEE ASPP, ScienceDirect, and Knimbus digital access.', image: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1200&auto=format&fit=crop&q=80' },
-      { name: 'Campus Auditorium & Seminar Complex', category: 'Auditorium', location: 'Main Block Ground Floor', capacity: '600+ Seats', description: 'Air-conditioned auditorium hosting international conferences (ICMRTET), Melanze cultural fests, and corporate placement talks.', image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&auto=format&fit=crop&q=80' },
-      { name: 'Separate Boys & Girls Hostels', category: 'Hostel & Dining', location: '45-Acre Residential Zone', capacity: '700+ Residents', description: 'Wi-Fi enabled residential hostels with hygienic dining halls, 24/7 security, reading rooms, and solar water heating.', image: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1200&auto=format&fit=crop&q=80' },
-      { name: 'Sports Complex & Open Ground', category: 'Sports & Wellness', location: 'South Campus Grounds', capacity: 'Multi-Sport Arena', description: 'Cricket ground, basketball & volleyball courts, athletics track, and indoor gymnasium for student fitness.', image: 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?w=1200&auto=format&fit=crop&q=80' }
+      { name: 'Prof. Venkata Subba Setti Central Library', category: 'Library & Learning', location: 'Central Academic Block (919.9 Sq.m)', capacity: '250 Seating Capacity', description: 'Houses 38,322+ print volumes, 4,926+ titles, Koha OPAC automation, IEEE ASPP, ScienceDirect, and Knimbus digital access.', image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib.jpeg' },
+      { name: 'Campus Auditorium & Seminar Complex', category: 'Auditorium', location: 'Main Block Ground Floor', capacity: '600+ Seats', description: 'Air-conditioned auditorium hosting international conferences (ICMRTET), Melanze cultural fests, and corporate placement talks.', image: 'https://agadiengcollege.com/wp-content/uploads/2025/01/fd12-scaled.jpg' },
+      { name: 'Separate Boys & Girls Hostels', category: 'Hostel & Dining', location: '45-Acre Residential Zone', capacity: '700+ Residents', description: 'Wi-Fi enabled residential hostels with hygienic dining halls, 24/7 security, reading rooms, and solar water heating.', image: 'https://agadiengcollege.com/wp-content/uploads/2024/01/WhatsApp-Image-2023-12-20-at-10.33.44-AM.jpeg' },
+      { name: 'Sports Complex & Open Ground', category: 'Sports & Wellness', location: 'South Campus Grounds', capacity: 'Multi-Sport Arena', description: 'Cricket ground, basketball & volleyball courts, athletics track, and indoor gymnasium for student fitness.', image: 'https://agadiengcollege.com/wp-content/uploads/2024/01/sports.jpg' }
     ];
     for (const f of defaultFacilities) {
       await execute(
@@ -154,10 +154,10 @@ async function seedExtensionDefaults() {
   const galleryRow = await queryOne('SELECT count(*) as count FROM gallery');
   if (Number(galleryRow?.count || 0) === 0) {
     const defaultGallery = [
-      { title: '45-Acre Green Engineering Campus', category: 'Campus', image_url: 'https://images.unsplash.com/photo-1562774053-701939374585?w=1200&auto=format&fit=crop&q=80', caption: 'Academic blocks and serene campus avenues at Lakshmeshwar.' },
-      { title: 'High-Performance Computing Lab', category: 'Laboratories', image_url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&auto=format&fit=crop&q=80', caption: 'Modern CSE & AI/ML workstations for coding and research projects.' },
-      { title: 'Melanze Techno-Cultural Symposium', category: 'Events', image_url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1200&auto=format&fit=crop&q=80', caption: 'Annual student innovation showcase and project exhibition.' },
-      { title: 'Central Library Learning Hall', category: 'Library', image_url: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&auto=format&fit=crop&q=80', caption: 'Prof. Venkata Subba Setti Central Library reading zone.' }
+      { title: '45-Acre Green Engineering Campus', category: 'Campus', image_url: 'https://agadiengcollege.com/wp-content/uploads/2023/10/Drone-view.jpg', caption: 'Academic blocks and serene campus avenues at Lakshmeshwar.' },
+      { title: 'High-Performance Computing Lab', category: 'Laboratories', image_url: 'https://agadiengcollege.com/wp-content/uploads/2023/10/cse1.jpg', caption: 'Modern CSE & AI/ML workstations for coding and research projects.' },
+      { title: 'Melanze Techno-Cultural Symposium', category: 'Events', image_url: 'https://agadiengcollege.com/wp-content/uploads/2026/07/Corporate-Day-Celebration-2026.jpg', caption: 'Annual student innovation showcase and corporate events.' },
+      { title: 'Central Library Learning Hall', category: 'Library', image_url: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib1.jpeg', caption: 'Prof. Venkata Subba Setti Central Library reading zone.' }
     ];
     for (const g of defaultGallery) {
       await execute(
@@ -190,6 +190,39 @@ async function seedExtensionDefaults() {
       await execute('UPDATE site_settings SET setting_value = ? WHERE id = ?', [String(val), existing.id]);
     }
   }
+
+  // Upgrade any existing stock Unsplash image URLs in SQLite or Supabase to official agadiengcollege.com photos
+  const deptImages = {
+    cse: 'https://agadiengcollege.com/wp-content/uploads/2023/10/cse1.jpg',
+    aiml: 'https://agadiengcollege.com/wp-content/uploads/2025/10/1A.jpg',
+    ece: 'https://agadiengcollege.com/wp-content/uploads/2025/10/isro-event-1.jpg',
+    eee: 'https://agadiengcollege.com/wp-content/uploads/2023/10/eee1.jpg',
+    civil: 'https://agadiengcollege.com/wp-content/uploads/2023/10/cvl4.jpg',
+    mech: 'https://agadiengcollege.com/wp-content/uploads/2023/10/mech1.jpg',
+    ise: 'https://agadiengcollege.com/wp-content/uploads/2023/10/ise1.jpg',
+    'basic-science': 'https://agadiengcollege.com/wp-content/uploads/2023/10/aerial-view-2.jpg'
+  };
+  for (const [deptId, imgUrl] of Object.entries(deptImages)) {
+    await execute("UPDATE departments SET banner_image = ? WHERE id = ? AND banner_image LIKE '%images.unsplash.com%'", [imgUrl, deptId]);
+    await execute("UPDATE labs SET image = ? WHERE department_id = ? AND image LIKE '%images.unsplash.com%'", [imgUrl, deptId]);
+  }
+  await execute("UPDATE hero_slides SET bg_image = ? WHERE sort_order = 1 AND bg_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2023/10/Drone-view.jpg']);
+  await execute("UPDATE hero_slides SET bg_image = ? WHERE sort_order = 2 AND bg_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2026/07/Corporate-Day-Celebration-2026.jpg']);
+  await execute("UPDATE hero_slides SET bg_image = ? WHERE sort_order >= 3 AND bg_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2026/12/123-students-placed.jpeg']);
+  await execute("UPDATE facilities SET image = ? WHERE name LIKE '%Library%' AND image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2023/12/lib.jpeg']);
+  await execute("UPDATE facilities SET image = ? WHERE name LIKE '%Auditorium%' AND image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2025/01/fd12-scaled.jpg']);
+  await execute("UPDATE facilities SET image = ? WHERE name LIKE '%Hostel%' AND image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2024/01/WhatsApp-Image-2023-12-20-at-10.33.44-AM.jpeg']);
+  await execute("UPDATE facilities SET image = ? WHERE name LIKE '%Sports%' AND image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2024/01/sports.jpg']);
+  await execute("UPDATE gallery SET image_url = ? WHERE title LIKE '%Campus%' AND image_url LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2023/10/Drone-view.jpg']);
+  await execute("UPDATE gallery SET image_url = ? WHERE title LIKE '%Computing%' AND image_url LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2023/10/cse1.jpg']);
+  await execute("UPDATE gallery SET image_url = ? WHERE title LIKE '%Melanze%' AND image_url LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2026/07/Corporate-Day-Celebration-2026.jpg']);
+  await execute("UPDATE gallery SET image_url = ? WHERE title LIKE '%Library%' AND image_url LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2023/12/lib1.jpeg']);
+  await execute("UPDATE events SET banner_image = ? WHERE category = 'Tech Fest' AND banner_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2025/01/fd8-scaled.jpg']);
+  await execute("UPDATE events SET banner_image = ? WHERE category = 'Conference' AND banner_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2025/01/fd10-scaled.jpg']);
+  await execute("UPDATE events SET banner_image = ? WHERE category = 'Workshop' AND banner_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2025/10/isro-event-1.jpg']);
+  await execute("UPDATE events SET banner_image = ? WHERE category = 'Placement' AND banner_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2026/12/123-students-placed.jpeg']);
+  await execute("UPDATE events SET banner_image = ? WHERE banner_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2023/10/Scholarship-Distribution-4.jpg']);
+  await execute("UPDATE library_books SET cover_image = ? WHERE cover_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2023/12/lib.jpeg']);
 }
 
 let initPromise = null;
@@ -510,7 +543,7 @@ function seedDataIfEmpty() {
       hod_photo: 'https://agadiengcollege.com/wp-content/uploads/2024/02/Arun-K.jpg',
       vision: 'To emerge as a premier centre of excellence in Computer Science and Engineering education, fostering competent software professionals with sound ethical and societal values.',
       mission: '1. Impart quality education in core and emerging areas of computer science through outcome-based pedagogical practices.\n2. Promote innovation, problem-solving, and practical development skills addressing industry needs.\n3. Inculcate professional ethics, teamwork, and lifelong learning for social empowerment.',
-      banner_image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2023/10/cse1.jpg',
       about_text: 'The Department of Computer Science & Engineering was established in 2003 with the inception of SKSVMACET. The department is equipped with high-speed internet, modern computer labs, VTU research facilities, and coordinates the active "C-Cube" student association.',
       curriculum_highlights: JSON.stringify([
         'Design and Analysis of Algorithms (VTU Scheme)',
@@ -537,7 +570,7 @@ function seedDataIfEmpty() {
       hod_photo: 'https://agadiengcollege.com/wp-content/uploads/2025/12/dr-parashuram-baraki-e1767089044139.jpeg',
       vision: 'To groom technically proficient engineers capable of leading breakthroughs in artificial intelligence, deep learning, and data engineering.',
       mission: '1. Impart in-depth knowledge in machine learning algorithms, computer vision, and cognitive systems.\n2. Foster interdisciplinary research and collaboration with industry.\n3. Promote ethical, trustworthy, and responsible AI implementations for societal well-being.',
-      banner_image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2025/10/1A.jpg',
       about_text: 'Established in 2021 to cater to burgeoning AI industry demands, the department provides dedicated high-performance computing labs, GPU workstations, and specialized curriculum under VTU Belagavi.',
       curriculum_highlights: JSON.stringify([
         'Mathematical Foundations for Machine Learning',
@@ -564,7 +597,7 @@ function seedDataIfEmpty() {
       hod_photo: 'https://agadiengcollege.com/wp-content/uploads/2024/02/Dr.Subhash-M.jpg',
       vision: 'To be a centre of excellence in Electronics and Communication Engineering education and research, transforming rural students into globally recognized technocrats.',
       mission: '1. Provide rigorous foundation in analog and digital electronics, VLSI design, and communication systems.\n2. Foster experiential learning with modern EDA software and microcontroller labs.\n3. Encourage innovations, student projects, and societal technology solutions.',
-      banner_image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2025/10/isro-event-1.jpg',
       about_text: 'The ECE Department features advanced laboratories including VLSI Simulation Lab, Microcontrollers Lab, DSP Lab, and Analog Communication Suites. Students actively participate in VTU design contests and regional technical symposiums.',
       curriculum_highlights: JSON.stringify([
         'Analog & Digital Circuits Design',
@@ -591,7 +624,7 @@ function seedDataIfEmpty() {
       hod_photo: 'https://agadiengcollege.com/wp-content/uploads/2024/02/Dr.-R-M-Patil.jpg',
       vision: 'To provide quality electrical engineering education, instilling technical expertise, research curiosity, and professional ethics.',
       mission: '1. Provide comprehensive education in electrical machines, power systems, and power electronics.\n2. Train students on clean energy, solar power installations, and electrical drives.\n3. Nurture ethical values and leadership for sustainable energy development.',
-      banner_image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2023/10/eee1.jpg',
       about_text: 'The Department of EEE offers heavy electrical machinery testing setups, transformer test benches, power system simulation suites, and renewable solar PV demonstrations on the SKSVMACET campus.',
       curriculum_highlights: JSON.stringify([
         'Transformers and Generator Machines',
@@ -618,7 +651,7 @@ function seedDataIfEmpty() {
       hod_photo: 'https://agadiengcollege.com/wp-content/uploads/2024/01/Dr.-Swapna.jpg',
       vision: 'To produce socially committed, innovative civil engineers capable of designing sustainable and resilient infrastructure.',
       mission: '1. Deliver sound training in structural design, geotechnical engineering, and environmental analysis.\n2. Provide material testing and consultancy services to government and private infrastructure projects.\n3. Inculcate sustainable development and eco-friendly construction practices.',
-      banner_image: 'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2023/10/cvl4.jpg',
       about_text: 'The Department of Civil Engineering offers comprehensive testing facilities including Universal Testing Machine (UTM), Total Station surveying, Geotechnical lab, and Environmental Engineering testing suites.',
       curriculum_highlights: JSON.stringify([
         'Strength of Materials & Concrete Technology Lab',
@@ -645,7 +678,7 @@ function seedDataIfEmpty() {
       hod_photo: 'https://agadiengcollege.com/wp-content/uploads/2026/11/sreenivasa.jpeg',
       vision: 'To produce competent mechanical engineers who excel in machine design, thermal sciences, and modern manufacturing with ethical values.',
       mission: '1. Impart quality education in mechanics, thermodynamics, and manufacturing processes.\n2. Foster hands-on skills through machine shops, CAD/CAM labs, and the TORQUE student association.\n3. Promote industrial collaborations, internships, and sustainable engineering.',
-      banner_image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2023/10/mech1.jpg',
       about_text: 'Featuring machine shop lathe setups, foundry & forging testing, metallurgy lab, thermal engineering rigs, and computer-aided design laboratories. Home to the celebrated "TORQUE" Mechanical Engineers Association.',
       curriculum_highlights: JSON.stringify([
         'Computer Aided Machine Drawing (CAMD)',
@@ -672,7 +705,7 @@ function seedDataIfEmpty() {
       hod_photo: 'https://agadiengcollege.com/wp-content/uploads/2024/02/Dr.-Arun-J.jpg',
       vision: 'To be a recognized department of excellence in information technology education and software innovation.',
       mission: '1. Impart sound technical education in information systems, networks, and data management.\n2. Encourage student participation in hackathons, coding contests, and open-source contributions.\n3. Instill professional ethics, leadership qualities, and lifelong learning.',
-      banner_image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2023/10/ise1.jpg',
       about_text: 'Equipped with dedicated network laboratories, software engineering workstations, and collaborative learning spaces designed for project development.',
       curriculum_highlights: JSON.stringify([
         'Data Structures & Applications',
@@ -699,7 +732,7 @@ function seedDataIfEmpty() {
       hod_photo: 'https://agadiengcollege.com/wp-content/uploads/2024/06/Dr.-Girish-Y.jpg',
       vision: 'To impart fundamental scientific acumen and moral values to first-year engineering students for successful academic and professional journeys.',
       mission: '1. Build strong conceptual foundation in applied mathematics, engineering physics, and chemistry.\n2. Inculcate communicative English and digital language lab proficiency.\n3. Provide dedicated mentorship to support smooth transition into engineering disciplines.',
-      banner_image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2023/10/aerial-view-2.jpg',
       about_text: 'Spacious physics and chemistry laboratories, digital language learning lab, and dedicated faculty-student mentorship framework for all incoming first-year scholars with USN starting with 2KA.',
       curriculum_highlights: JSON.stringify([
         'Engineering Mathematics - I & II (Calculus & Linear Algebra)',
@@ -1832,13 +1865,13 @@ function seedDataIfEmpty() {
   `);
 
   const labsData = [
-    ['cse', 'C-Cube Computing & Programming Lab', 'Central computational laboratory equipped for Data Structures, Java, Python, and C programming practicals for 2KA engineering students.', '60x High-Speed Dell Optiplex PCs, Ubuntu & Windows, 1 Gbps LAN, Eclipse, VS Code', 'https://images.unsplash.com/photo-1562774053-701939374585?w=600&auto=format&fit=crop&q=80'],
-    ['cse', 'DBMS & Web Technologies Lab', 'Dedicated database management systems laboratory for relational SQL design, full stack development, and VTU practical exams.', 'Intel Core i5 systems, MySQL, Oracle 11g, Node.js development suites', 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=600&auto=format&fit=crop&q=80'],
-    ['aiml', 'Artificial Intelligence & Deep Learning Lab', 'GPU-accelerated lab for neural network modeling, computer vision, and cognitive data engineering.', 'Multi-core Workstations, NVIDIA RTX GPUs, TensorFlow, PyTorch, Jupyter Lab', 'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=600&auto=format&fit=crop&q=80'],
-    ['ece', 'VLSI & Embedded Systems Lab', 'Electronics design automation and microcontrollers facility for digital integrated circuit design and ARM programming.', 'Cadence EDA Suite, Xilinx Vivado, Keil MicroVision, ARM Cortex development boards', 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&auto=format&fit=crop&q=80'],
-    ['eee', 'Electrical Machines & Power Systems Lab', 'Comprehensive laboratory for analyzing AC/DC motors, alternators, transformers, and industrial motor drives.', 'AC/DC Motor-Generator sets, 3-Phase Transformers, Loading Rheostats, Digital Power Meters', 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=600&auto=format&fit=crop&q=80'],
-    ['civil', 'Material Testing & Geotechnical Testing Lab', 'Certified testing center providing concrete compressive testing, tensile testing, and soil mechanics consultancy for PWD projects in Gadag district.', '2000 kN Universal Testing Machine (UTM), Compression Testing Machine, Triaxial Shear Apparatus', 'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=600&auto=format&fit=crop&q=80'],
-    ['mech', 'Machine Shop & Fluid Machinery Lab', 'Comprehensive manufacturing workshop containing center lathes, shaping machines, milling, and hydraulic turbine test rigs.', 'Heavy Duty Center Lathes, Shaper & Milling Machines, Pelton Wheel, Francis Turbine', 'https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?w=600&auto=format&fit=crop&q=80']
+    ['cse', 'C-Cube Computing & Programming Lab', 'Central computational laboratory equipped for Data Structures, Java, Python, and C programming practicals for 2KA engineering students.', '60x High-Speed Dell Optiplex PCs, Ubuntu & Windows, 1 Gbps LAN, Eclipse, VS Code', 'https://agadiengcollege.com/wp-content/uploads/2023/10/cse1.jpg'],
+    ['cse', 'DBMS & Web Technologies Lab', 'Dedicated database management systems laboratory for relational SQL design, full stack development, and VTU practical exams.', 'Intel Core i5 systems, MySQL, Oracle 11g, Node.js development suites', 'https://agadiengcollege.com/wp-content/uploads/2023/10/ise1.jpg'],
+    ['aiml', 'Artificial Intelligence & Deep Learning Lab', 'GPU-accelerated lab for neural network modeling, computer vision, and cognitive data engineering.', 'Multi-core Workstations, NVIDIA RTX GPUs, TensorFlow, PyTorch, Jupyter Lab', 'https://agadiengcollege.com/wp-content/uploads/2025/10/1A.jpg'],
+    ['ece', 'VLSI & Embedded Systems Lab', 'Electronics design automation and microcontrollers facility for digital integrated circuit design and ARM programming.', 'Cadence EDA Suite, Xilinx Vivado, Keil MicroVision, ARM Cortex development boards', 'https://agadiengcollege.com/wp-content/uploads/2025/10/isro-event-1.jpg'],
+    ['eee', 'Electrical Machines & Power Systems Lab', 'Comprehensive laboratory for analyzing AC/DC motors, alternators, transformers, and industrial motor drives.', 'AC/DC Motor-Generator sets, 3-Phase Transformers, Loading Rheostats, Digital Power Meters', 'https://agadiengcollege.com/wp-content/uploads/2023/10/eee2.jpg'],
+    ['civil', 'Material Testing & Geotechnical Testing Lab', 'Certified testing center providing concrete compressive testing, tensile testing, and soil mechanics consultancy for PWD projects in Gadag district.', '2000 kN Universal Testing Machine (UTM), Compression Testing Machine, Triaxial Shear Apparatus', 'https://agadiengcollege.com/wp-content/uploads/2023/10/cvl4.jpg'],
+    ['mech', 'Machine Shop & Fluid Machinery Lab', 'Comprehensive manufacturing workshop containing center lathes, shaping machines, milling, and hydraulic turbine test rigs.', 'Heavy Duty Center Lathes, Shaper & Milling Machines, Pelton Wheel, Francis Turbine', 'https://agadiengcollege.com/wp-content/uploads/2023/10/mech1.jpg']
   ];
 
   labsData.forEach(row => insertLab.run(...row));
@@ -1863,7 +1896,7 @@ function seedDataIfEmpty() {
       event_time: '09:30 AM - 08:30 PM',
       venue: 'SKSVMACET Main Campus Grounds, Open Air Auditorium & Central Labs, Lakshmeshwar',
       description: 'Melanze is the premier annual national-level techno-cultural festival of SKSVMACET Lakshmeshwar. Bringing together engineering talent from institutions across Karnataka for hardware and software project exhibitions, C-Cube 24-hour coding sprints, robotics arena, bridge-making contests, paper presentations, gaming, and vibrant cultural music and dance nights.',
-      banner_image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2025/01/fd8-scaled.jpg',
       is_featured: 1,
       is_banner: 1,
       registration_link: 'https://agadiengcollege.com/melanze',
@@ -1877,7 +1910,7 @@ function seedDataIfEmpty() {
       event_time: '10:00 AM - 05:00 PM',
       venue: 'Sir M. Visvesvaraya Seminar Hall Complex, SKSVMACET Lakshmeshwar',
       description: 'SKSVMACET flagship international academic conference connecting researchers, academicians, and industry pioneers to present breakthrough findings across Computer Science, Artificial Intelligence, Electronics, Mechanical, and Civil Engineering.',
-      banner_image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2025/01/fd10-scaled.jpg',
       is_featured: 1,
       is_banner: 1,
       registration_link: 'https://agadiengcollege.com/icmrtet',
@@ -1891,7 +1924,7 @@ function seedDataIfEmpty() {
       event_time: '10:00 AM - 04:30 PM',
       venue: 'Mechanical Engineering Department Block, SKSVMACET Lakshmeshwar',
       description: 'Organized by the TORQUE Mechanical Association under Dr. Sreenivasa R. Features hands-on masterclasses in 3D CAD modeling, CNC machining demonstrations, industrial automation, and student prototype displays.',
-      banner_image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2023/10/mech1.jpg',
       is_featured: 1,
       is_banner: 0,
       registration_link: 'https://agadiengcollege.com/torque',
@@ -1905,7 +1938,7 @@ function seedDataIfEmpty() {
       event_time: '08:30 AM Onwards',
       venue: 'Campus Placement & Training Centre, SKSVMACET Lakshmeshwar',
       description: 'Coordinated by TPO Cell leads Mrs. Rajeshwari Gamanagatti, Dr. Shivarajkumar Goudar, Mr. Manjunathraddi Bentur, and Mr. Keshav Negalur. On-campus and pool drives with Infosys, Wipro, TCS, Cognizant, Xoriant, and Powercon.',
-      banner_image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2026/12/123-students-placed.jpeg',
       is_featured: 0,
       is_banner: 0,
       registration_link: 'https://agadiengcollege.com/placements',
@@ -1919,7 +1952,7 @@ function seedDataIfEmpty() {
       event_time: '7-Day Residential Camp',
       venue: 'Adopted Rural Panchayats, Lakshmeshwar Taluk, Gadag District',
       description: 'Organized by the SKSVMACET National Service Scheme (NSS) Unit under the Ministry of Youth Affairs and Sports. Engineering student volunteers engage in village health awareness, tree plantation drives, computer literacy for school students, and watershed development in Gadag district.',
-      banner_image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&auto=format&fit=crop&q=80',
+      banner_image: 'https://agadiengcollege.com/wp-content/uploads/2023/10/Scholarship-Distribution-4.jpg',
       is_featured: 0,
       is_banner: 0,
       registration_link: 'https://agadiengcollege.com/nss',
@@ -2167,7 +2200,7 @@ function seedDataIfEmpty() {
       copies_total: 28,
       copies_available: 22,
       shelf_location: 'Stack CS-02 / Shelf 3',
-      cover_image: 'https://images.unsplash.com/photo-1532012164546-f432f2e3777d?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib.jpeg',
       publication_year: 2022
     },
     {
@@ -2179,7 +2212,7 @@ function seedDataIfEmpty() {
       copies_total: 20,
       copies_available: 15,
       shelf_location: 'Stack AI-01 / Shelf 2',
-      cover_image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib1.jpeg',
       publication_year: 2021
     },
     {
@@ -2191,7 +2224,7 @@ function seedDataIfEmpty() {
       copies_total: 24,
       copies_available: 18,
       shelf_location: 'Stack CS-05 / Shelf 1',
-      cover_image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib3.jpeg',
       publication_year: 2020
     },
     {
@@ -2203,7 +2236,7 @@ function seedDataIfEmpty() {
       copies_total: 35,
       copies_available: 26,
       shelf_location: 'Stack EC-01 / Shelf 4',
-      cover_image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib.jpeg',
       publication_year: 2018
     },
     {
@@ -2215,7 +2248,7 @@ function seedDataIfEmpty() {
       copies_total: 30,
       copies_available: 24,
       shelf_location: 'Stack EC-04 / Shelf 2',
-      cover_image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib1.jpeg',
       publication_year: 2020
     },
     {
@@ -2227,7 +2260,7 @@ function seedDataIfEmpty() {
       copies_total: 25,
       copies_available: 19,
       shelf_location: 'Stack EE-02 / Shelf 3',
-      cover_image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib3.jpeg',
       publication_year: 2019
     },
     {
@@ -2239,7 +2272,7 @@ function seedDataIfEmpty() {
       copies_total: 20,
       copies_available: 14,
       shelf_location: 'Stack EE-05 / Shelf 1',
-      cover_image: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib.jpeg',
       publication_year: 2017
     },
     {
@@ -2251,7 +2284,7 @@ function seedDataIfEmpty() {
       copies_total: 32,
       copies_available: 25,
       shelf_location: 'Stack CV-02 / Shelf 2',
-      cover_image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib1.jpeg',
       publication_year: 2021
     },
     {
@@ -2263,7 +2296,7 @@ function seedDataIfEmpty() {
       copies_total: 30,
       copies_available: 23,
       shelf_location: 'Stack CV-03 / Shelf 4',
-      cover_image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib1.jpeg',
       publication_year: 2020
     },
     {
@@ -2275,7 +2308,7 @@ function seedDataIfEmpty() {
       copies_total: 35,
       copies_available: 27,
       shelf_location: 'Stack ME-01 / Shelf 2',
-      cover_image: 'https://images.unsplash.com/photo-1532012164546-f432f2e3777d?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib.jpeg',
       publication_year: 2020
     },
     {
@@ -2287,7 +2320,7 @@ function seedDataIfEmpty() {
       copies_total: 26,
       copies_available: 20,
       shelf_location: 'Stack ME-03 / Shelf 1',
-      cover_image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib.jpeg',
       publication_year: 2019
     },
     {
@@ -2299,7 +2332,7 @@ function seedDataIfEmpty() {
       copies_total: 45,
       copies_available: 36,
       shelf_location: 'Stack BS-01 / Shelf 1',
-      cover_image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&auto=format&fit=crop&q=80',
+      cover_image: 'https://agadiengcollege.com/wp-content/uploads/2023/12/lib3.jpeg',
       publication_year: 2021
     }
   ];
