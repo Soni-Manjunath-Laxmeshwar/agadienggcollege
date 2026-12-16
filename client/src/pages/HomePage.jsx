@@ -48,24 +48,32 @@ export default function HomePage() {
       subtitle: "Affiliated to VTU Belagavi, Approved by AICTE New Delhi, Accredited by NAAC with B++ Grade. Established in 2003 under S.V.M.V.V. Society in Lakshmeshwar.",
       cta: "Explore Academic Departments",
       cta_link: "/departments",
-      bg_image: "https://agadiengcollege.com/wp-content/uploads/2023/10/Drone-view.jpg",
+      bg_image: "/images/hero-campus.jpg",
       tag: "KEA CET: E167 • COMED-K: E099 • NAAC ACCREDITED"
     },
     {
-      title: "MELANZE: Annual National Techno-Cultural Fest & ICMRTET",
-      subtitle: "Join student innovators and researchers across Karnataka for flagship project exhibitions, C-Cube coding challenges, robotics arenas, international conferences, and grand cultural stages at our 45-acre Lakshmeshwar campus.",
+      title: "45-Acre Scenic Engineering Campus in Lakshmeshwar",
+      subtitle: "Modern academic blocks, green lawns, residential hostels, and inspiring learning spaces empowering rural students across Karnataka.",
+      cta: "Explore Campus & Admissions",
+      cta_link: "/departments",
+      bg_image: "/images/hero-aerial.jpg",
+      tag: "ESTD 2003 • S.V.M.V.V. SOCIETY SKSVMACET"
+    },
+    {
+      title: "MELANZE: Annual National Techno-Cultural Fest & Computing Labs",
+      subtitle: "State-of-the-art computational laboratories, C-Cube coding challenges, robotics arenas, and flagship national technical symposia.",
       cta: "Explore Melanze & Symposia",
       cta_link: "/events",
-      bg_image: "https://agadiengcollege.com/wp-content/uploads/2026/07/Corporate-Day-Celebration-2026.jpg",
+      bg_image: "/images/hero-lab.jpg",
       tag: "ANNUAL TECHNO-CULTURAL FEST • SKSVMACET LAKSHMESHWAR"
     },
     {
-      title: "Top Corporate Recruitment for Engineering Batches",
-      subtitle: "Infosys, TCS, Wipro, Cognizant, Xoriant Solutions, Powercon, SLK Software, Continental & Bosch actively hire our graduates. Comprehensive 4-year training framework.",
-      cta: "Browse Recruiters & Placements",
-      cta_link: "/placements",
-      bg_image: "https://agadiengcollege.com/wp-content/uploads/2026/12/123-students-placed.jpeg",
-      tag: "CAREER EXCELLENCE • TRAINING & PLACEMENT CELL"
+      title: "Prof. Venkata Subba Setti Central Library & Placement Cell",
+      subtitle: "38,322+ print volumes, Koha OPAC digital library, IEEE/Elsevier access, and 92%+ placement support with Infosys, TCS, Wipro, Bosch & Continental.",
+      cta: "Explore Library & Placements",
+      cta_link: "/library",
+      bg_image: "/images/hero-library.png",
+      tag: "CENTRAL LIBRARY & CAREER EXCELLENCE"
     }
   ];
 

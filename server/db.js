@@ -77,41 +77,63 @@ const DEFAULT_SETTINGS = {
 };
 
 async function seedExtensionDefaults() {
+  const defaultHeroSlides = [
+    {
+      title: 'Transforming Rural Youths into Global Technocrats',
+      subtitle: 'Affiliated to VTU Belagavi, Approved by AICTE New Delhi, Accredited by NAAC with B++ Grade. Established in 2003 under S.V.M.V.V. Society in Lakshmeshwar.',
+      cta: 'Explore Academic Departments',
+      cta_link: '/departments',
+      bg_image: '/images/hero-campus.jpg',
+      tag: 'KEA CET: E167 • COMED-K: E099 • NAAC ACCREDITED',
+      sort_order: 1
+    },
+    {
+      title: '45-Acre Scenic Engineering Campus in Lakshmeshwar',
+      subtitle: 'Modern academic blocks, green lawns, residential hostels, and inspiring learning spaces empowering rural students across Karnataka.',
+      cta: 'Explore Campus & Admissions',
+      cta_link: '/departments',
+      bg_image: '/images/hero-aerial.jpg',
+      tag: 'ESTD 2003 • S.V.M.V.V. SOCIETY SKSVMACET',
+      sort_order: 2
+    },
+    {
+      title: 'MELANZE: Annual National Techno-Cultural Fest & Computing Labs',
+      subtitle: 'State-of-the-art computational laboratories, C-Cube coding challenges, robotics arenas, and flagship national technical symposia.',
+      cta: 'Explore Melanze & Symposia',
+      cta_link: '/events',
+      bg_image: '/images/hero-lab.jpg',
+      tag: 'ANNUAL TECHNO-CULTURAL FEST • SKSVMACET LAKSHMESHWAR',
+      sort_order: 3
+    },
+    {
+      title: 'Prof. Venkata Subba Setti Central Library & Placement Cell',
+      subtitle: '38,322+ print volumes, Koha OPAC digital library, IEEE/Elsevier access, and 92%+ placement support with Infosys, TCS, Wipro, Bosch & Continental.',
+      cta: 'Explore Library & Placements',
+      cta_link: '/library',
+      bg_image: '/images/hero-library.png',
+      tag: 'CENTRAL LIBRARY & CAREER EXCELLENCE',
+      sort_order: 4
+    }
+  ];
+
   const slideRow = await queryOne('SELECT count(*) as count FROM hero_slides');
   if (Number(slideRow?.count || 0) === 0) {
-    const defaultSlides = [
-      {
-        title: 'Transforming Rural Youths into Global Technocrats',
-        subtitle: 'Affiliated to VTU Belagavi, Approved by AICTE New Delhi, Accredited by NAAC with B++ Grade. Established in 2003 under S.V.M.V.V. Society in Lakshmeshwar.',
-        cta: 'Explore Academic Departments',
-        cta_link: '/departments',
-        bg_image: 'https://agadiengcollege.com/wp-content/uploads/2023/10/Drone-view.jpg',
-        tag: 'KEA CET: E167 • COMED-K: E099 • NAAC ACCREDITED',
-        sort_order: 1
-      },
-      {
-        title: 'MELANZE: Annual National Techno-Cultural Fest & ICMRTET',
-        subtitle: 'Join student innovators and researchers across Karnataka for flagship project exhibitions, C-Cube coding challenges, robotics arenas, international conferences, and grand cultural stages at our 45-acre Lakshmeshwar campus.',
-        cta: 'Explore Melanze & Symposia',
-        cta_link: '/events',
-        bg_image: 'https://agadiengcollege.com/wp-content/uploads/2026/07/Corporate-Day-Celebration-2026.jpg',
-        tag: 'ANNUAL TECHNO-CULTURAL FEST • SKSVMACET LAKSHMESHWAR',
-        sort_order: 2
-      },
-      {
-        title: 'Top Corporate Recruitment for Engineering Batches',
-        subtitle: 'Infosys, TCS, Wipro, Cognizant, Xoriant Solutions, Powercon, SLK Software, Continental & Bosch actively hire our graduates. Comprehensive 4-year training framework.',
-        cta: 'Browse Recruiters & Placements',
-        cta_link: '/placements',
-        bg_image: 'https://agadiengcollege.com/wp-content/uploads/2026/12/123-students-placed.jpeg',
-        tag: 'CAREER EXCELLENCE • TRAINING & PLACEMENT CELL',
-        sort_order: 3
-      }
-    ];
-    for (const s of defaultSlides) {
+    for (const s of defaultHeroSlides) {
       await execute(
         'INSERT INTO hero_slides (title, subtitle, tag, cta, cta_link, bg_image, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)',
         [s.title, s.subtitle, s.tag, s.cta, s.cta_link, s.bg_image, s.sort_order]
+      );
+    }
+  } else {
+    await execute("UPDATE hero_slides SET bg_image = '/images/hero-campus.jpg' WHERE sort_order = 1 AND (bg_image LIKE '%images.unsplash.com%' OR bg_image LIKE '%Drone-view.jpg%')");
+    await execute("UPDATE hero_slides SET bg_image = '/images/hero-aerial.jpg' WHERE sort_order = 2 AND (bg_image LIKE '%images.unsplash.com%' OR bg_image LIKE '%Corporate-Day-Celebration-2026.jpg%')");
+    await execute("UPDATE hero_slides SET bg_image = '/images/hero-lab.jpg' WHERE sort_order = 3 AND (bg_image LIKE '%images.unsplash.com%' OR bg_image LIKE '%123-students-placed.jpeg%')");
+    const fourthSlide = await queryOne('SELECT id FROM hero_slides WHERE sort_order = 4 OR bg_image = ?', ['/images/hero-library.png']);
+    if (!fourthSlide && Number(slideRow?.count || 0) === 3) {
+      const s4 = defaultHeroSlides[3];
+      await execute(
+        'INSERT INTO hero_slides (title, subtitle, tag, cta, cta_link, bg_image, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        [s4.title, s4.subtitle, s4.tag, s4.cta, s4.cta_link, s4.bg_image, s4.sort_order]
       );
     }
   }
@@ -206,9 +228,6 @@ async function seedExtensionDefaults() {
     await execute("UPDATE departments SET banner_image = ? WHERE id = ? AND banner_image LIKE '%images.unsplash.com%'", [imgUrl, deptId]);
     await execute("UPDATE labs SET image = ? WHERE department_id = ? AND image LIKE '%images.unsplash.com%'", [imgUrl, deptId]);
   }
-  await execute("UPDATE hero_slides SET bg_image = ? WHERE sort_order = 1 AND bg_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2023/10/Drone-view.jpg']);
-  await execute("UPDATE hero_slides SET bg_image = ? WHERE sort_order = 2 AND bg_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2026/07/Corporate-Day-Celebration-2026.jpg']);
-  await execute("UPDATE hero_slides SET bg_image = ? WHERE sort_order >= 3 AND bg_image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2026/12/123-students-placed.jpeg']);
   await execute("UPDATE facilities SET image = ? WHERE name LIKE '%Library%' AND image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2023/12/lib.jpeg']);
   await execute("UPDATE facilities SET image = ? WHERE name LIKE '%Auditorium%' AND image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2025/01/fd12-scaled.jpg']);
   await execute("UPDATE facilities SET image = ? WHERE name LIKE '%Hostel%' AND image LIKE '%images.unsplash.com%'", ['https://agadiengcollege.com/wp-content/uploads/2024/01/WhatsApp-Image-2023-12-20-at-10.33.44-AM.jpeg']);
